@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect } from 'react'
+import { useState, useCallback, useLayoutEffect } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, Outlet, useParams, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import ErrorBoundary from './components/ErrorBoundary'
@@ -19,10 +19,12 @@ import TermsConditions from './pages/TermsConditions'
 import DataRights from './pages/DataRights'
 
 function HomePage({ onDemoClick }) {
+  const { t } = useTranslation()
   return (
     <>
+      <a href="#main" className="skip-link">{t('navbar.skipToContent')}</a>
       <Navbar onDemoClick={onDemoClick} />
-      <main>
+      <main id="main">
         <Hero onDemoClick={onDemoClick} />
         <ProblemSection />
         <SolutionSection />
@@ -54,6 +56,11 @@ function LanguageWrapper() {
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
     document.documentElement.lang = lang
     localStorage.setItem('arcvara-lang', lang)
+
+    // Keep the browser tab title and the page description in the chosen language
+    const t = i18n.getFixedT(lang)
+    document.title = t('meta.title')
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description'))
   }, [lang])
 
   if (!['en', 'ar'].includes(lang)) return null
@@ -67,6 +74,8 @@ function RootRedirect() {
 
 export default function App() {
   const [demoOpen, setDemoOpen] = useState(false)
+  const openDemo = useCallback(() => setDemoOpen(true), [])
+  const closeDemo = useCallback(() => setDemoOpen(false), [])
 
   return (
     <ErrorBoundary>
@@ -74,7 +83,7 @@ export default function App() {
         <div className="min-h-screen bg-navy text-white">
           <Routes>
             <Route path="/:lang" element={<LanguageWrapper />}>
-              <Route index element={<HomePage onDemoClick={() => setDemoOpen(true)} />} />
+              <Route index element={<HomePage onDemoClick={openDemo} />} />
               <Route path="privacy-policy" element={<PrivacyPolicy />} />
               <Route path="terms" element={<TermsConditions />} />
               <Route path="data-rights" element={<DataRights />} />
@@ -82,7 +91,7 @@ export default function App() {
             <Route path="/" element={<RootRedirect />} />
             <Route path="*" element={<RootRedirect />} />
           </Routes>
-          <DemoModal open={demoOpen} onClose={() => setDemoOpen(false)} />
+          <DemoModal open={demoOpen} onClose={closeDemo} />
         </div>
       </BrowserRouter>
     </ErrorBoundary>

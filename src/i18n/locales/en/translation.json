@@ -1,330 +1,435 @@
 {
+  "meta": {
+    "title": "ArcVara: architecture-to-compliance evidence for Saudi regulated enterprises",
+    "description": "ArcVara turns an enterprise's own architecture data into evidence for Saudi cybersecurity controls, starting with SAMA-regulated banks. A working proof of concept on a modelled Saudi bank."
+  },
+  "status": {
+    "poc": "Proof of concept",
+    "first": "First release",
+    "planned": "Planned"
+  },
   "navbar": {
     "platform": "Platform",
     "modules": "Modules",
     "compliance": "Compliance",
     "team": "Team",
-    "registerInterest": "Register Your Interest",
-    "switchLang": "العربية"
+    "registerInterest": "Register your interest",
+    "switchLang": "العربية",
+    "homeLabel": "ArcVara home",
+    "menuLabel": "Open or close the menu",
+    "skipToContent": "Skip to content"
   },
   "hero": {
-    "badge": "AI-Native Enterprise Architecture Platform",
-    "headline1": "See Your Entire",
-    "headline2": "Enterprise.",
-    "headline3": "Live.",
-    "subheadline": "Arcvara unifies your full technology stack — cloud infrastructure, networking, APIs, security, IAM, and compliance — into one live, connected, intelligent workspace. From business strategy to physical network. In one platform.",
-    "ctaRegister": "Register Your Interest",
-    "ctaHow": "See How It Works",
+    "badge": "For SAMA-regulated banks first",
+    "headline1": "From your architecture",
+    "headline2": "to compliance evidence.",
+    "subheadline": "ArcVara turns an enterprise's own architecture data into evidence for Saudi cybersecurity controls. One connected model links every finding to the system that caused it, the business capability it affects and the control it breaks.",
+    "ctaRegister": "Register your interest",
+    "ctaHow": "See how it works",
     "stats": [
-      { "value": "4", "label": "Architecture Layers" },
-      { "value": "40+", "label": "Integrations" },
-      { "value": "8", "label": "Platform Modules" },
-      { "value": "GCC-First", "label": "Compliance-Native" }
-    ]
+      { "value": "8", "label": "Modules on one model" },
+      { "value": "6", "label": "Analysis engines" },
+      { "value": "4", "label": "Frameworks in the first release" },
+      { "value": "Proof of concept", "label": "Runs on a modelled Saudi bank" }
+    ],
+    "statusNote": "ArcVara today is a working proof of concept on a modelled Saudi bank. It is not yet connected to live customer infrastructure."
   },
   "problem": {
-    "sectionLabel": "The Problem",
-    "title1": "The Architecture Blind Spot is",
-    "titleGrad": "Costing You More",
-    "title2": "Than You Think",
-    "subtitle": "Every enterprise team uses separate, disconnected tools. Nobody has a complete, live, intelligent view of the enterprise — and the cost is measured in weeks and millions.",
-    "costLabel": "The Real Cost of Fragmentation",
+    "sectionLabel": "The problem",
+    "title1": "Banks prove compliance",
+    "titleGrad": "by hand,",
+    "title2": "after the fact",
+    "subtitle": "Regulated banks must show regulators, for every control, that it is met and where. Today that evidence is assembled by hand from many sources, and each tool sees only part of the picture.",
+    "costLabel": "What it costs a regulated institution",
+    "costNote": "Figures are founder estimates, based on GCC senior engineer rates of about SAR 200 an hour and senior architect cost of about SAR 15,000 a week.",
     "items": [
       {
-        "tool": "EA Tools",
-        "examples": "LeanIX, Ardoq",
-        "gap": "Stop at the application layer. No infrastructure, no networking, no API visibility."
+        "tool": "Enterprise architecture tools",
+        "examples": "SAP LeanIX, Ardoq",
+        "gap": "Model applications and business capabilities, mostly kept up to date by hand."
       },
       {
-        "tool": "Infrastructure Tools",
-        "examples": "SolarWinds, Tufin",
-        "gap": "No business context. No API visibility. No architecture framework alignment."
+        "tool": "GRC platforms",
+        "examples": "Controls, policies, evidence workflows",
+        "gap": "Track controls and evidence workflows, with the evidence itself collected by people."
       },
       {
-        "tool": "Diagramming Tools",
+        "tool": "Network policy tools",
+        "examples": "Tufin, SolarWinds",
+        "gap": "Hold network topology and firewall rules, usually without the business context or a link to the control catalogue."
+      },
+      {
+        "tool": "Cloud consoles and cloud security tools",
+        "examples": "AWS, Azure, GCP, OCI",
+        "gap": "Check cloud configuration against frameworks; on-premises networks and business capabilities sit mostly outside their view."
+      },
+      {
+        "tool": "Diagramming tools",
         "examples": "draw.io, Visio, Lucidchart",
-        "gap": "Static drawings only. No live data. Diagrams go stale within weeks of creation."
+        "gap": "Drawings are made by hand, so they drift from the environment as it changes."
       },
       {
-        "tool": "API Tools",
-        "examples": "Postman, Insomnia",
-        "gap": "Test individual APIs. No topology awareness. Cannot trace failures across multi-system chains."
-      },
-      {
-        "tool": "Cloud Consoles",
-        "examples": "AWS, Azure, GCP",
-        "gap": "Single-cloud view only. No cross-cloud visibility. No connection to business architecture."
-      },
-      {
-        "tool": "Compliance Tools",
-        "examples": "Manual questionnaires",
-        "gap": "No live infrastructure connection. Compliance posture is always out of date."
+        "tool": "Spreadsheets and shared folders",
+        "examples": "Exports, screenshots, questionnaires",
+        "gap": "Teams rebuild control evidence for every audit from documents, exports and screenshots."
       }
     ],
     "costs": [
       {
-        "metric": "10–15 hrs",
-        "description": "DevOps teams spend manually tracing API failures across multi-system chains",
-        "sub": "2,000–3,000 SAR per incident in unrecoverable engineer time"
+        "metric": "4 to 6 weeks",
+        "description": "of senior architect time for one SAMA or NCA compliance audit cycle",
+        "sub": "SAR 60,000 to 90,000 per audit in staff time"
       },
       {
-        "metric": "4–6 weeks",
-        "description": "Senior architect time consumed per SAMA / NCA audit cycle",
-        "sub": "60,000–90,000 SAR per audit in staff time alone"
+        "metric": "10 to 15 hours",
+        "description": "of senior engineer time to trace one multi-system failure",
+        "sub": "SAR 2,000 to 3,000 per incident"
       },
       {
-        "metric": "Months",
-        "description": "New team members need to understand the environment they are responsible for",
-        "sub": "Because no tool can auto-discover and document it"
+        "metric": "Within months",
+        "description": "architecture documentation drifts from reality",
+        "sub": "so every audit starts from stale answers"
       }
     ]
   },
   "solution": {
-    "sectionLabel": "The Solution",
-    "title1": "One Platform.",
-    "titleGrad": "Full Stack.",
-    "title2": "Always Live.",
-    "subtitle": "Arcvara is the intelligent layer that connects your existing tools, makes sense of what they collectively know, and surfaces what no single tool can see alone. It does not replace — it unifies.",
-    "layers": [
-      "Business Strategy",
-      "Solution Architecture",
-      "Infrastructure & Cloud",
-      "Network & Security"
+    "sectionLabel": "The solution",
+    "title1": "One connected model,",
+    "titleGrad": "from systems to evidence",
+    "subtitle": "Every finding knows which system caused it, which business capability it affects and which control it breaks. Evidence comes from the model instead of being rebuilt by hand for each audit.",
+    "chain": [
+      "Capabilities",
+      "Systems",
+      "Network, identity, data",
+      "Findings",
+      "Controls",
+      "Evidence"
     ],
-    "diagramCaption": "Arcvara connects all layers in one live graph",
-    "platformTagline": "Single Live Workspace · AI-Native · Compliance-Embedded",
+    "diagramCaption": "This chain is the product. Every module feeds one part of it.",
+    "platformTagline": "Architecture-to-compliance evidence for Saudi regulated enterprises",
     "pillars": [
       {
-        "title": "Unified Graph Schema",
-        "description": "Every source — AWS, Azure, OCI, on-premises scanners, SIEM platforms, IAM directories — is normalised into a common graph of Nodes, Edges, Interfaces, and Assets. Cross-source correlation is automatic."
+        "title": "One graph for the whole estate",
+        "status": "poc",
+        "description": "Business capabilities, systems, subnets, ports and identities are held in one graph of nodes and edges. The proof of concept models a Saudi retail bank this way: 81 nodes, 109 relationships and 14 subnets."
       },
       {
-        "title": "Auto-Discovery from Day One",
-        "description": "Connect cloud accounts, an LDAP directory, and a network scanner. Arcvara immediately begins discovering and drawing your environment — what would take weeks to document manually appears in minutes."
+        "title": "Read-only imports in the first release",
+        "status": "first",
+        "description": "The first release loads files your teams can already export: a CSV or XLSX template, a ServiceNow CMDB export, Palo Alto and Fortinet configurations, and AD and Entra exports. A bank can trial it without installing anything on its network. Live connectors are planned for V1."
       },
       {
-        "title": "AI Embedded Across All Modules",
-        "description": "The AI layer is not a chatbot overlay — it is embedded across all eight modules. It learns your environment, predicts compliance drift, diagnoses API failures, and optimises architecture patterns based on what is actually deployed."
+        "title": "Six rule-based analysis engines",
+        "status": "poc",
+        "description": "Compliance, identity, lateral movement, segmentation, data governance and diagnosis checks run over the same graph. The explanations are rule-based: a console lists each engine's diagnoses. A conversational AI assistant is planned as an optional add-on."
       },
       {
-        "title": "Data Sovereignty First",
-        "description": "Discovery agents are lightweight, containerised processes deployed inside your environment with read-only permissions. Sensitive metadata never leaves your boundary unless you configure it to. On-premises deployable from Phase 1."
+        "title": "Designed to run inside your environment",
+        "status": "planned",
+        "description": "Customer releases are designed to run inside the customer's own environment, with read-only imports and no write access to customer systems. In that deployment, architecture metadata stays within the customer's boundary. This is planned packaging: the proof of concept today runs on modelled data only."
       }
     ]
   },
   "modules": {
-    "sectionLabel": "Platform Modules",
-    "title1": "Eight Modules.",
-    "titleGrad": "One Connected Platform.",
-    "subtitle": "Every module shares the same live data graph. Changes in one surface immediately across all others. The AI layer is embedded across all eight — not bolted on.",
-    "seeDetails": "See details",
+    "sectionLabel": "Platform modules",
+    "title1": "Eight modules.",
+    "titleGrad": "One connected model.",
+    "subtitle": "Security & Compliance is the front door, and every other module feeds it. Screens for all eight modules run today in the proof of concept, on modelled reference data for a fictional bank.",
+    "frontDoorLabel": "The front door",
+    "fedByLabel": "Fed by the other seven modules",
+    "capabilitiesLabel": "Platform capabilities",
+    "capabilitiesSubtitle": "Three capabilities sit across all eight modules.",
     "items": [
       {
         "name": "Business Architecture",
-        "users": "Enterprise Architects · Strategy · C-Suite",
-        "description": "Business capabilities, value streams, strategy-to-IT alignment, and organisational mapping. Connects business intent to what is actually deployed."
+        "users": "Enterprise architects · Strategy · Executives",
+        "description": "Business capabilities mapped to the systems that support them, so every finding can be traced up to the capability it affects."
       },
       {
         "name": "Solution & Domain Architecture",
-        "users": "Solution Architects · Tech Leads",
-        "description": "HLD/LLD canvas, C4 model, domain decomposition, ERP integration (SAP, Oracle). Every diagram component is linked to a real deployed resource."
+        "users": "Solution architects · Tech leads",
+        "description": "Architecture diagrams linked to the graph, from high-level and low-level designs to sequence, flow and deployment views, so a shape can point to a real system in the model. Import from draw.io, Visio and Lucidchart is on the roadmap."
       },
       {
         "name": "Infrastructure & Cloud",
-        "users": "DevOps · Cloud · Infrastructure Teams",
-        "description": "Multi-cloud topology across AWS, GCP, Azure, OCI, and OpenShift. Kubernetes, on-premises environments, and cross-cloud correlation in one view."
+        "users": "Infrastructure · Cloud · DevOps teams",
+        "description": "An infrastructure canvas of environments, subnets, systems and connections, drawn from one graph. Imports of OCI, Azure and AWS exports are planned for V1."
       },
       {
         "name": "Networking",
-        "users": "Network Engineers · Security Teams",
-        "description": "LAN/WAN/MAN topology, IP inventory, port mapping, S2S VPN, firewall zones, and physical and virtual connections — all auto-discovered."
+        "users": "Network engineers · Security teams",
+        "description": "Subnets, zones, routes and catalogued ports, with a zone policy that sets tiers, required controls and allowed ingress for each network zone. Firewall configuration imports arrive in the first release."
       },
       {
         "name": "API & Integration",
-        "users": "Developers · Architects",
-        "description": "API flow visualisation, distributed request tracing, cross-system failure isolation using topology awareness, and contract validation."
+        "users": "Developers · Integration architects",
+        "description": "An API workspace of saved call chains, collections and call-path hops between systems. Live production tracing is planned."
       },
       {
         "name": "Security & Compliance",
-        "users": "CISO · Security · Compliance · Auditors",
-        "description": "Attack surface analysis, misconfiguration detection, and automated gap analysis against SAMA CSF, NCA ECC-2:2024, ISO 27001, NIST, and GDPR."
+        "users": "CISO · Security · Compliance · Internal audit",
+        "description": "Findings from the analysis engines are mapped to controls in NCA ECC-2:2024, SAMA CSF and PCI DSS. Each finding links to a control and to the business capability it affects. The first release adds a control view, a finding workflow and an evidence pack per control and per framework, exported as PDF and CSV."
       },
       {
         "name": "IAM & PAM",
-        "users": "Admins · Security · Compliance",
-        "description": "LDAP/AD integration, Okta, Azure Entra ID. Identity mapping, permission analysis, and privileged access visibility across the full environment."
+        "users": "Identity teams · Security · Compliance",
+        "description": "Privilege, MFA state, just-in-time access and last access, evaluated for identities across Active Directory, Azure Entra ID and Okta, in line with NCA ECC-2:2024 subdomain 2-2. AD and Entra exports are imported in the first release; Okta follows in V1."
       },
       {
-        "name": "AI Assistant",
-        "users": "All Users",
-        "description": "Contextual recommendations and commands generated from live infrastructure data. Not a generic chatbot — it knows your actual environment."
+        "name": "Data Governance",
+        "users": "Data owners · Compliance · Security",
+        "description": "A metadata-level view of data stores: where they sit, how they are encrypted at rest and in transit, and whether their residency is in-region, out-of-region or unverified. ArcVara reads structure, never the data itself."
+      }
+    ],
+    "capabilities": [
+      {
+        "name": "Executive Dashboard",
+        "status": "poc",
+        "description": "Role-based views across all eight modules."
+      },
+      {
+        "name": "Notifications",
+        "status": "poc",
+        "description": "An alert feed for the whole platform."
+      },
+      {
+        "name": "AI Layer",
+        "status": "planned",
+        "description": "Today a console lists the engines' rule-based diagnoses. The conversational AI assistant is planned as an optional add-on that runs on-premises, on hardware the customer provides."
       }
     ]
   },
   "differentiators": {
-    "sectionLabel": "Why Arcvara",
-    "title1": "Built Different.",
-    "titleGrad": "By Design.",
-    "subtitle": "Six structural advantages that no combination of existing tools can replicate.",
+    "sectionLabel": "Design choices",
+    "title1": "Designed for",
+    "titleGrad": "regulated buyers.",
+    "subtitle": "Six design choices behind the product, with what exists today and what is planned stated separately.",
     "items": [
       {
-        "title": "Full-Stack Coverage",
-        "description": "The only platform spanning business strategy to physical network infrastructure in one connected data model. No other tool closes this gap."
+        "title": "One connected model",
+        "description": "Business capabilities, systems, subnets, ports and identities live in one graph, so a finding can be traced up to the business capability and down to the port and the rule."
       },
       {
-        "title": "AI-Native Intelligence",
-        "description": "Embedded AI across all modules from day one. Every deployment makes the platform smarter. The AI learns your specific environment — not a generic model."
+        "title": "Rules before AI",
+        "description": "What ships first needs no accumulated data: rules flag gaps through the control catalogue and explain them. ArcVara makes no claims that need data it does not yet have. The conversational AI assistant is planned as an optional add-on."
       },
       {
-        "title": "Auto-Discovery",
-        "description": "Live environment mapping from day one. No months of manual onboarding. Cloud environments mapped in hours, full on-premises discovery in days."
+        "title": "Import first, no agents",
+        "description": "The first release reads files your teams already export, so a bank can trial it without installing anything on its network. Discovery agents and live connectors are planned for V1."
       },
       {
-        "title": "Integration-First",
-        "description": "Reads from 40+ existing tool categories across cloud, network, IAM, CI/CD, API management, SIEM, and monitoring. No rip-and-replace. No disruption."
+        "title": "Works alongside your tools",
+        "description": "ArcVara does not replace enterprise architecture, GRC or cloud security tools. It connects what they each hold to the controls a Saudi regulator asks about. Each importer is a plug-in, so formats are added without touching the engines."
       },
       {
-        "title": "Compliance-Native",
-        "description": "Built-in support for SAMA CSF and NCA ECC-2:2024 (GCC), GDPR (international), ISO 27001 and NIST (global). Live infrastructure is mapped to regulatory requirements automatically."
+        "title": "Saudi frameworks first",
+        "description": "The control catalogue is held as data, so adding a framework is configuration work, not engineering work. First release: NCA ECC-2:2024, SAMA CSF, PCI DSS v4.0.1 and technical evidence for PDPL."
       },
       {
-        "title": "Data Sovereignty",
-        "description": "Deployable on-premises or within local cloud regions from Phase 1. Discovery agents run inside your environment — sensitive metadata never crosses your boundary."
+        "title": "Inside your environment",
+        "description": "Customer releases are designed to run on-premises, inside the customer's own environment, with read-only imports and no write access to customer systems. A hosted option is under evaluation before it is offered."
       }
     ]
   },
   "compliance": {
-    "sectionLabel": "Regulatory Intelligence",
-    "title1": "Built for GCC",
-    "titleGrad": "Regulatory Reality.",
-    "subtitle": "Arcvara natively maps live infrastructure findings to specific sub-domains of Saudi Arabia's regulatory frameworks. The manual compliance assessment cycle that currently consumes weeks per audit is eliminated.",
-    "frameworks": [
-      { "code": "SAMA CSF", "region": "GCC Financial Services" },
-      { "code": "NCA ECC-2:2024", "region": "GCC Government & Critical Infrastructure" },
-      { "code": "ISO/IEC 27001", "region": "Global" },
-      { "code": "NIST CSF", "region": "Global" },
-      { "code": "GDPR", "region": "Europe & International" }
+    "sectionLabel": "Regulatory mapping",
+    "title1": "Mapped to the controls",
+    "titleGrad": "Saudi regulators ask about.",
+    "subtitle": "ArcVara maps findings from the architecture model to named controls. The examples below are illustrative, with clause numbers verified against the official NCA ECC-2:2024 publication and the SAMA Rulebook.",
+    "frameworkGroups": [
+      {
+        "label": "First release",
+        "status": "first",
+        "items": [
+          { "code": "NCA ECC-2:2024", "note": "Essential Cybersecurity Controls" },
+          { "code": "SAMA CSF", "note": "Cyber Security Framework for SAMA-regulated entities" },
+          { "code": "PCI DSS v4.0.1", "note": "Payment card data security" },
+          { "code": "PDPL", "note": "Technical evidence, not proof of legal compliance" }
+        ]
+      },
+      {
+        "label": "V1",
+        "status": "planned",
+        "items": [
+          { "code": "CCC-2:2024", "note": "NCA Cloud Cybersecurity Controls" },
+          { "code": "DCC-1:2022", "note": "NCA Data Cybersecurity Controls" },
+          { "code": "NDMO standards", "note": "Data management and personal data protection" },
+          { "code": "SAMA quantum cryptography inventory", "note": "Cryptographic asset inventory and classification" },
+          { "code": "CST cloud regulation", "note": "Cloud computing services" }
+        ]
+      },
+      {
+        "label": "Later",
+        "status": "planned",
+        "items": [
+          { "code": "ISO/IEC 27001:2022", "note": "" },
+          { "code": "NIST CSF 2.0", "note": "" },
+          { "code": "SOC 2", "note": "" }
+        ]
+      }
     ],
-    "manualLabel": "Manual Today",
-    "automatedLabel": "Arcvara Automates",
+    "examplesLabel": "Illustrative mappings",
+    "manualLabel": "Manual today",
+    "automatedLabel": "With ArcVara",
     "automations": [
       {
-        "framework": "NCA ECC-2:2024 — 2-3-1",
-        "control": "Network Security Management",
-        "manual": "Compliance officers manually review network configuration files to verify environment segmentation.",
-        "automated": "Arcvara auto-discovers VPC configurations, subnets, and security groups — flagging any live routing bridges that bypass defined segmentation boundaries."
+        "framework": "NCA ECC-2:2024",
+        "clause": "2-5",
+        "control": "Network Security Management (including 2-5-3-1 segmentation and 2-5-3-2 isolation of production from test and development networks)",
+        "manual": "Compliance officers read network configurations by hand to verify production and staging segregation.",
+        "automated": "Builds subnets, zones and rules from firewall configurations; flags any route or connection that bypasses defined segmentation boundaries."
       },
       {
-        "framework": "NCA ECC-2:2024 — 2-3-2",
-        "control": "Cloud Security",
-        "manual": "Teams struggle to track assets across hybrid and multi-cloud deployments spanning AWS, Azure, GCP, and OCI.",
-        "automated": "Arcvara reads cloud metadata continuously, flagging non-compliant or unregistered assets and ensuring live infrastructure mirrors approved architecture designs."
+        "framework": "NCA ECC-2:2024",
+        "clause": "4-2",
+        "control": "Cloud Computing and Hosting Cybersecurity",
+        "manual": "Tracking assets across hybrid and multi-cloud estates by hand.",
+        "automated": "Flags unregistered or non-compliant assets and checks the estate against approved designs; continuous cloud reads with V1 connectors."
       },
       {
-        "framework": "SAMA CSF — 3.2.3",
+        "framework": "SAMA CSF",
+        "clause": "3.3.3",
         "control": "Asset Management",
-        "manual": "Maintaining an accurate, updated CMDB across physical and virtual infrastructure layers is a persistent, manual effort.",
-        "automated": "Arcvara's auto-discovery engine continuously tracks software versions, OS, open ports, and hardware inventory — maintaining a live CMDB automatically."
+        "manual": "Keeping a CMDB current across physical and virtual layers is a permanent manual chore.",
+        "automated": "Tracks software versions, operating systems, open ports and hardware from CMDB imports, and continuously once connectors arrive."
       },
       {
-        "framework": "NCA ECC-2:2024 — 2-5-1",
-        "control": "Third-Party & Supply Chain Risk",
-        "manual": "No automated visibility into which external systems your organisation depends on or what access those systems hold.",
-        "automated": "Arcvara maps all external API dependencies and S2S integrations, surfaces third-party access paths, and flags connections outside approved architecture boundaries."
+        "framework": "NCA ECC-2:2024",
+        "clause": "4-1",
+        "control": "Third-Party Cybersecurity",
+        "manual": "No automated view of which external systems and APIs the institution depends on.",
+        "automated": "Maps external API dependencies and integrations; surfaces third-party access paths; flags connections outside approved boundaries."
       }
-    ]
+    ],
+    "note": "These examples describe how the first release works from imported files. The proof of concept runs its checks on a modelled reference bank; continuous reads arrive with V1 connectors, which are planned.",
+    "residencyTitle": "Data residency",
+    "residency": "Data residency is assessed against NDMO data-localisation requirements, with PDPL and the CST cloud regulation as related sources. It is not an ECC-2:2024 control. Stores are classified as in-region, out-of-region or unverified; cloud-protection controls follow NCA ECC-2:2024 subdomain 4-2."
   },
   "integrations": {
-    "sectionLabel": "Integration Ecosystem",
-    "title1": "40+ Integration Categories.",
-    "titleGrad": "Zero Rip-and-Replace.",
-    "subtitle": "Arcvara reads from your existing tools via published APIs and read-only discovery agents. No disruption to existing workflows. No data ever leaves your boundary.",
-    "footer": "Integration-first approach means Arcvara enhances what you already have. Core integrations in Phases 1–2. R&D pipeline extends coverage through Phases 3–5.",
-    "categories": [
-      { "category": "Cloud Platforms", "items": ["AWS", "Microsoft Azure", "Google Cloud", "Oracle Cloud (OCI)", "Red Hat OpenShift"] },
-      { "category": "On-Premises & Network", "items": ["Physical DC Discovery", "SNMP Polling", "VLANs", "LAN/WAN/MAN", "Network Scanners"] },
-      { "category": "IAM & Directory", "items": ["Microsoft Active Directory", "LDAP", "Okta", "Azure Entra ID"] },
-      { "category": "CI/CD & DevOps", "items": ["Jenkins", "GitLab CI", "GitHub Actions", "ArgoCD"] },
-      { "category": "API & Middleware", "items": ["Kong", "Apigee", "AWS API Gateway", "MuleSoft", "WSO2", "IBM MQ"] },
-      { "category": "Security & Network", "items": ["Palo Alto", "Fortinet FortiGate", "F5 BIG-IP", "WAF Platforms"] },
-      { "category": "SIEM & Monitoring", "items": ["IBM QRadar", "Splunk", "Datadog", "Grafana", "ELK Stack"] },
-      { "category": "R&D Pipeline", "items": ["SAP S/4HANA", "ServiceNow", "draw.io Import", "Visio Import", "Oracle ERP"] }
+    "sectionLabel": "Imports and connectors",
+    "title1": "Start with the files",
+    "titleGrad": "your teams already export.",
+    "subtitle": "Each importer and connector is a plug-in, so formats are added without touching the engines. The first release reads export files, read-only. Live connectors follow in V1.",
+    "footer": "The V1 and later platforms are planned integrations, not current ones. The proof of concept runs on modelled data and has not been connected to live customer infrastructure.",
+    "groups": [
+      {
+        "label": "First release",
+        "status": "first",
+        "note": "Read-only imports of files a bank's own teams can already export.",
+        "categories": [
+          { "category": "Any CMDB", "items": ["Generic CSV or XLSX template"] },
+          { "category": "ServiceNow", "items": ["CMDB export"] },
+          { "category": "Firewalls", "items": ["Palo Alto Networks configuration files", "Fortinet FortiGate configuration files"] },
+          { "category": "Identity", "items": ["Active Directory user and group exports", "Azure Entra ID user and group exports"] }
+        ]
+      },
+      {
+        "label": "V1",
+        "status": "planned",
+        "note": "More import formats, then live connectors.",
+        "categories": [
+          { "category": "Firewalls and network", "items": ["Check Point", "Cisco ASA and FTD", "F5 BIG-IP"] },
+          { "category": "Cloud", "items": ["OCI exports", "Microsoft Azure exports", "AWS exports"] },
+          { "category": "Identity", "items": ["Okta"] }
+        ]
+      },
+      {
+        "label": "After V1",
+        "status": "planned",
+        "note": "R&D pipeline, scoped and scheduled later.",
+        "categories": [
+          { "category": "Cloud and containers", "items": ["GCP", "Red Hat OpenShift", "Kubernetes"] },
+          { "category": "On-premises and network", "items": ["SNMP-based network discovery", "VLANs", "LAN, WAN and MAN topology"] },
+          { "category": "Identity and directory", "items": ["LDAP"] },
+          { "category": "CI/CD and DevOps", "items": ["Jenkins", "GitLab CI", "GitHub Actions", "ArgoCD"] },
+          { "category": "API management and middleware", "items": ["Kong", "Apigee", "AWS API Gateway", "MuleSoft", "WSO2", "IBM MQ"] },
+          { "category": "SIEM and monitoring", "items": ["IBM QRadar", "Splunk", "Datadog", "Grafana", "ELK Stack"] },
+          { "category": "ERP", "items": ["SAP S/4HANA", "Oracle ERP"] },
+          { "category": "Extended security", "items": ["Palo Alto Panorama", "WAF platforms"] },
+          { "category": "Diagramming import", "items": ["draw.io", "Visio", "Lucidchart"] }
+        ]
+      }
     ]
   },
   "team": {
-    "sectionLabel": "The Team",
-    "title1": "Built by the People Who",
-    "titleGrad": "Lived the Problem.",
-    "subtitle": "Arcvara is co-founded by a TOGAF-certified Enterprise Architect with a decade of GCC banking and infrastructure experience, and a Data Scientist with a decade of applied AI at industrial scale. Together they bring the architecture depth and AI capability the platform requires — and the regulatory context no outside team could replicate.",
-    "credentialsLabel": "Combined credentials & background",
-    "tagline": "GCC-native. Enterprise-proven. AI-capable.",
+    "sectionLabel": "The team",
+    "title1": "Founders who know the buyer",
+    "titleGrad": "from the inside.",
+    "subtitle": "ArcVara is co-founded by an enterprise architect with over 10 years in GCC banking, logistics, and oil and gas, and a data scientist from the energy sector. Every module maps to work the founders have done inside regulated enterprises: hybrid estates, integration layers, cloud architecture and regulatory remediation.",
+    "credentialsLabel": "Credentials and background",
+    "tagline": "A Saudi company, building for Saudi regulated enterprises first.",
     "expertise": [
       {
-        "area": "Enterprise Architecture",
-        "description": "A decade of enterprise architecture delivery across GCC banking, logistics, and critical infrastructure — including governance of 100M SAR+ digital transformation programmes at regulated institutions. TOGAF®, PMP®, Google Cloud Architect, OCI Certified."
+        "area": "Enterprise architecture in banking",
+        "description": "Over 10 years in GCC banking, logistics, and oil and gas, including the solution and technical lead role on a Saudi bank's omnichannel banking programme and the design of governed API layers to ERPs, Saudi government APIs and core banking. TOGAF, PMP, Google Cloud and OCI certified."
       },
       {
-        "area": "Artificial Intelligence & Data Science",
-        "description": "A decade of applied AI and data science at industrial scale — upstream energy, oilfield services, and enterprise technology. Leads the AI intelligence layer, designing the models that power every automated insight the platform surfaces."
+        "area": "Artificial intelligence and data science",
+        "description": "Data science experience in the energy sector, with an MSc in Artificial Intelligence from KFUPM and a BSc in Software Engineering. Leads AI and data, including the planned AI layer."
       },
       {
-        "area": "Cloud Infrastructure & Compliance",
-        "description": "Hands-on multi-cloud architecture across AWS, GCP, Azure, and OCI in regulated enterprise environments. Deep working knowledge of SAMA CSF, NCA ECC-2:2024, and the compliance obligations that drive GCC enterprise buying decisions."
+        "area": "Cloud infrastructure and compliance",
+        "description": "Cloud and hybrid architecture in regulated environments, covering segmentation, IAM, WAF, disaster recovery and in-country hosting, and the remediation of findings under SAMA regulatory audit."
       }
     ],
     "credentials": [
-      "TOGAF® Certified", "PMP® Certified", "Google Cloud Architect", "OCI Certified",
-      "AWS Cloud", "Microsoft Azure", "Artificial Intelligence", "Data Science",
-      "Saudi Banking", "Logistics & Supply Chain", "GCC Regulatory Compliance",
-      "Industrial AI at Scale", "Openshift & Kubernetes"
+      "TOGAF certified", "PMP certified", "Google Cloud certified", "OCI certified",
+      "MSc High Performance and Cloud Computing, KFUPM", "MSc Artificial Intelligence, KFUPM",
+      "BSc Software Engineering", "Saudi banking", "Logistics", "Oil and gas",
+      "Energy sector data science"
     ]
   },
   "cta": {
-    "sectionLabel": "Early Access",
-    "title1": "Be Part of",
-    "titleGrad": "What We're Building.",
-    "subtitle": "Arcvara is in active development. Register your interest and we'll schedule a call to explore how it can work for your organisation — and help shape what we build next.",
-    "button": "Register Your Interest",
-    "tagline": "GCC enterprise teams · Architects · DevOps · Security & Compliance"
+    "sectionLabel": "Early conversations",
+    "title1": "Help shape",
+    "titleGrad": "the first release.",
+    "subtitle": "ArcVara is a working proof of concept, in early validation conversations with IT leaders at regulated enterprises. Register your interest and we will arrange a call to walk through the demo on the modelled bank and hear what your audits need.",
+    "button": "Register your interest",
+    "tagline": "CISOs · Compliance and GRC teams · Security architects · Enterprise architects"
   },
   "footer": {
-    "tagline": "The AI-native Enterprise Architecture Intelligence Platform. Connecting business strategy to physical infrastructure.",
-    "getInTouch": "Get in Touch",
+    "tagline": "Architecture-to-compliance evidence for Saudi regulated enterprises.",
+    "getInTouch": "Get in touch",
     "platform": "Platform",
     "company": "Company",
     "contact": "Contact",
     "platformLinks": [
-      "Business Architecture",
-      "Infrastructure & Cloud",
-      "API Intelligence",
       "Security & Compliance",
-      "All 8 Modules"
+      "IAM & PAM",
+      "Data Governance",
+      "Networking",
+      "All 8 modules"
     ],
-    "companyLinks": ["About", "Team", "Compliance", "Integrations"],
-    "registerInterest": "Register Your Interest",
-    "copyright": "© {{year}} Arcvara. All rights reserved.",
-    "statusLine": "GCC-First · Global Expansion · June 2026",
+    "companyLinks": ["About", "Team", "Regulatory mapping", "Imports and connectors"],
+    "registerInterest": "Register your interest",
+    "location": "Saudi Arabia",
+    "copyright": "© {{year}} ArcVara. All rights reserved.",
+    "statusLine": "Proof-of-concept stage",
     "privacy": "Privacy Policy",
     "terms": "Terms & Conditions",
     "dataRights": "Data Rights"
   },
   "demo": {
-    "title": "Register Your Interest",
-    "subtitle": "We're in early development. Share your details and we'll schedule a call to explore the problem together — no commitment, no pressure.",
-    "fullName": "Full Name",
-    "workEmail": "Work Email",
-    "company": "Company",
-    "yourRole": "Your Role",
+    "title": "Register your interest",
+    "subtitle": "ArcVara is at proof-of-concept stage. Share your details and we will arrange a call to explore the problem together, with no commitment.",
+    "fullName": "Full name",
+    "workEmail": "Work email",
+    "company": "Organisation",
+    "yourRole": "Your role",
     "selectRole": "Select your role",
-    "submitting": "Submitting...",
-    "submit": "Register Your Interest",
+    "namePlaceholder": "Your full name",
+    "emailPlaceholder": "you@company.com",
+    "companyPlaceholder": "Your organisation",
+    "submit": "Register your interest",
+    "mailNote": "This opens your email app with a prepared message. Nothing is sent until you press send.",
     "emailNote": "Or email us directly at",
-    "successTitle": "Interest Registered",
-    "successMessage": "Thank you, {{name}}. We'll be in touch shortly to schedule a call and see how we can work together.",
+    "successTitle": "One step left",
+    "successMessage": "Thank you, {{name}}. Your email app should now show a message with your details. Send it to complete your registration. If no message opened, email us at the address below.",
     "close": "Close",
+    "mailSubject": "ArcVara: registration of interest",
     "roles": [
-      "Enterprise Architect", "CTO / CIO / CISO", "DevOps / Cloud Engineer",
-      "Security / Compliance", "Solution Architect", "Product / Strategy",
+      "CISO / CIO / CTO", "Security / Compliance / GRC", "Internal audit / Risk",
+      "Enterprise or solution architect", "Infrastructure / Cloud / DevOps",
       "Investor", "Other"
     ]
   },
@@ -338,8 +443,8 @@
         {
           "title": "1. Introduction",
           "paragraphs": [
-            "Arcvara (\"we\", \"our\", or \"us\") is committed to protecting the privacy of individuals who interact with our website and platform. This Privacy Policy explains what information we collect, how we use it, and your rights in relation to it.",
-            "This policy applies to the Arcvara public website (arcvara.io) and any communications you have with us. It does not cover data processed within the Arcvara enterprise platform on behalf of our customers — that is governed by separate Data Processing Agreements with each customer."
+            "ArcVara (\"we\", \"our\", or \"us\") is committed to protecting the privacy of individuals who interact with our website and platform. This Privacy Policy explains what information we collect, how we use it, and your rights in relation to it.",
+            "This policy applies to the ArcVara public website (arcvara.io) and any communications you have with us. It does not cover data processed within the ArcVara enterprise platform on behalf of our customers — that is governed by separate Data Processing Agreements with each customer."
           ]
         },
         {
@@ -356,7 +461,7 @@
           "title": "3. How We Use Your Information",
           "paragraphs": ["We use the information we collect to:"],
           "list": [
-            "Respond to your enquiries and register your interest in the Arcvara platform.",
+            "Respond to your enquiries and register your interest in the ArcVara platform.",
             "Send you relevant updates about the platform, where you have consented to receive them.",
             "Understand how visitors use our website so we can improve it.",
             "Comply with our legal obligations."
@@ -407,8 +512,8 @@
         {
           "title": "1. Acceptance of Terms",
           "paragraphs": [
-            "By accessing or using the Arcvara website (arcvara.io), you agree to be bound by these Terms and Conditions. If you do not agree to these terms, please do not use the website.",
-            "These terms apply to the public website only. Use of the Arcvara enterprise platform is governed by a separate Master Subscription Agreement entered into with Arcvara directly."
+            "By accessing or using the ArcVara website (arcvara.io), you agree to be bound by these Terms and Conditions. If you do not agree to these terms, please do not use the website.",
+            "These terms apply to the public website only. Use of the ArcVara enterprise platform is governed by a separate Master Subscription Agreement entered into with ArcVara directly."
           ]
         },
         {
@@ -425,27 +530,27 @@
         {
           "title": "3. Intellectual Property",
           "paragraphs": [
-            "All content on this website — including text, graphics, logos, icons, and software — is the property of Arcvara or its licensors and is protected by applicable intellectual property laws.",
-            "The Arcvara name, logo, and product names are trademarks of Arcvara. Nothing on this website grants any licence or right to use these marks without our prior written consent."
+            "All content on this website — including text, graphics, logos, icons, and software — is the property of ArcVara or its licensors and is protected by applicable intellectual property laws.",
+            "The ArcVara name, logo, and product names are trademarks of ArcVara. Nothing on this website grants any licence or right to use these marks without our prior written consent."
           ]
         },
         {
           "title": "4. Disclaimers",
           "paragraphs": [
-            "This website and its content are provided \"as is\" without warranty of any kind, express or implied. Arcvara makes no representations or warranties regarding the accuracy, completeness, or suitability of any information on this website.",
+            "This website and its content are provided \"as is\" without warranty of any kind, express or implied. ArcVara makes no representations or warranties regarding the accuracy, completeness, or suitability of any information on this website.",
             "Content on this website — including product descriptions, roadmaps, and financial information — is subject to change without notice and should not be relied upon as a substitute for professional advice."
           ]
         },
         {
           "title": "5. Limitation of Liability",
           "paragraphs": [
-            "To the fullest extent permitted by applicable law, Arcvara shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of, or inability to use, this website or any content or services obtained through it.",
-            "Our total liability to you for any claims arising from your use of this website shall not exceed the amount you have paid to Arcvara in the twelve months preceding the claim (which, for website visitors who have not paid, is zero)."
+            "To the fullest extent permitted by applicable law, ArcVara shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of, or inability to use, this website or any content or services obtained through it.",
+            "Our total liability to you for any claims arising from your use of this website shall not exceed the amount you have paid to ArcVara in the twelve months preceding the claim (which, for website visitors who have not paid, is zero)."
           ]
         },
         {
           "title": "6. Third-Party Links",
-          "paragraphs": ["This website may contain links to third-party websites. These links are provided for your convenience only. Arcvara has no control over those sites and is not responsible for their content or privacy practices. Linking to a third-party site does not imply our endorsement."]
+          "paragraphs": ["This website may contain links to third-party websites. These links are provided for your convenience only. ArcVara has no control over those sites and is not responsible for their content or privacy practices. Linking to a third-party site does not imply our endorsement."]
         },
         {
           "title": "7. Privacy",
@@ -470,12 +575,12 @@
       "sections": [
         {
           "title": "1. Your Rights Over Your Data",
-          "paragraphs": ["Arcvara respects your right to control your personal information. Depending on the laws applicable in your jurisdiction — including the Kingdom of Saudi Arabia's Personal Data Protection Law (PDPL), the EU General Data Protection Regulation (GDPR), and other applicable regulations — you may have the following rights:"]
+          "paragraphs": ["ArcVara respects your right to control your personal information. Depending on the laws applicable in your jurisdiction — including the Kingdom of Saudi Arabia's Personal Data Protection Law (PDPL), the EU General Data Protection Regulation (GDPR), and other applicable regulations — you may have the following rights:"]
         },
         {
           "title": "2. Right of Access",
           "paragraphs": [
-            "You have the right to request a copy of the personal information Arcvara holds about you, along with information about how it is used, where it came from, and with whom it has been shared.",
+            "You have the right to request a copy of the personal information ArcVara holds about you, along with information about how it is used, where it came from, and with whom it has been shared.",
             "We will respond to access requests within 30 days of receipt. In complex or high-volume cases, we may extend this period by a further 30 days and will notify you accordingly."
           ]
         },
@@ -510,10 +615,10 @@
           ]
         },
         {
-          "title": "8. Rights Relating to the Arcvara Platform",
+          "title": "8. Rights Relating to the ArcVara Platform",
           "paragraphs": [
-            "If you are an individual whose data is processed within the Arcvara enterprise platform (as an employee or user of an Arcvara customer organisation), your data rights requests should be directed to the organisation that deployed the platform — they are the data controller for that processing.",
-            "Arcvara acts as a data processor in these contexts and will assist the relevant customer organisation in honouring your rights upon their instruction."
+            "If you are an individual whose data is processed within the ArcVara enterprise platform (as an employee or user of an ArcVara customer organisation), your data rights requests should be directed to the organisation that deployed the platform — they are the data controller for that processing.",
+            "ArcVara acts as a data processor in these contexts and will assist the relevant customer organisation in honouring your rights upon their instruction."
           ]
         },
         {

@@ -1,121 +1,122 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useScrollReveal } from '../hooks/useScrollReveal'
+import SectionHeader from './SectionHeader'
+import StatusTag from './StatusTag'
+import Tx from './Tx'
+import { getIcon } from './icons'
 
-const moduleIcons = [
-  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-  </svg>,
-  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
-  </svg>,
-  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
-  </svg>,
-  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-  </svg>,
-  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-  </svg>,
-  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-  </svg>,
-  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
-  </svg>,
-  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-  </svg>,
-]
+// Module order and numbers follow the product taxonomy. Security & Compliance (06) is shown first as the front door.
+const moduleIcons = ['building', 'layout', 'cloud', 'network', 'code', 'shield', 'key', 'database']
+const capabilityIcons = ['chart', 'bell', 'bulb']
+const FRONT_DOOR = 5
 
-const moduleColors = [
-  '#1A7FAD', '#1A7FAD', '#00C2CB', '#00C2CB',
-  '#00C2CB', '#1A7FAD', '#1A7FAD', '#00C2CB',
-]
-
-const moduleNumbers = ['01', '02', '03', '04', '05', '06', '07', '08']
-const moduleHighlight = [false, false, false, false, false, false, false, true]
+const num = (i) => String(i + 1).padStart(2, '0')
 
 export default function ModulesSection() {
   const { ref, visible } = useScrollReveal()
-  const [active, setActive] = useState(null)
   const { t } = useTranslation()
   const items = t('modules.items', { returnObjects: true })
+  const capabilities = t('modules.capabilities', { returnObjects: true })
+  const front = items[FRONT_DOOR]
+  const others = items.map((mod, i) => ({ ...mod, index: i })).filter((mod) => mod.index !== FRONT_DOOR)
 
   return (
-    <section id="modules" className="py-24 bg-navy-dark relative overflow-hidden">
+    <section id="modules" className="py-20 md:py-28 bg-navy-dark relative overflow-hidden">
       <div className="absolute inset-0 bg-grid opacity-40" />
 
       <div ref={ref} className={`relative z-10 max-w-7xl mx-auto px-6 lg:px-8 animate-on-scroll ${visible ? 'visible' : ''}`}>
-        <div className="text-center mb-16">
-          <div className="section-label">{t('modules.sectionLabel')}</div>
-          <h2 className="section-title mb-4">
-            {t('modules.title1')}{' '}
-            <span className="text-gradient">{t('modules.titleGrad')}</span>
-          </h2>
-          <p className="section-subtitle max-w-2xl mx-auto">
-            {t('modules.subtitle')}
-          </p>
+        <SectionHeader
+          label={t('modules.sectionLabel')}
+          title1={t('modules.title1')}
+          titleGrad={t('modules.titleGrad')}
+          subtitle={t('modules.subtitle')}
+          subtitleWidth="max-w-3xl"
+        />
+
+        {/* Front door: Security & Compliance */}
+        <div
+          className="relative rounded-2xl border border-vara-teal/45 bg-navy-card p-6 md:p-8 mb-5 overflow-hidden"
+          style={{ boxShadow: '0 0 50px rgba(0,194,203,0.07)' }}
+        >
+          <div
+            className="absolute -top-24 -end-24 w-72 h-72 pointer-events-none"
+            style={{ background: 'radial-gradient(circle, rgba(0,194,203,0.14) 0%, transparent 70%)' }}
+          />
+          <div className="relative grid lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-3 mb-5">
+                <span className="inline-flex items-center gap-2 rounded-full bg-vara-teal text-navy text-xs font-bold uppercase tracking-wider px-3 py-1 rtl:text-sm">
+                  {t('modules.frontDoorLabel')}
+                </span>
+                <span className="text-sm font-semibold tabular-nums text-vara-teal">{num(FRONT_DOOR)}</span>
+              </div>
+              <div className="flex items-start gap-4">
+                <div className="icon-tile">{getIcon(moduleIcons[FRONT_DOOR], 'w-7 h-7')}</div>
+                <div className="min-w-0">
+                  <h3 className="text-xl md:text-2xl font-bold text-white leading-snug mb-1">{front.name}</h3>
+                  <div className="text-sm text-vara-teal">{front.users}</div>
+                </div>
+              </div>
+              <p className="text-white/80 leading-relaxed mt-5 rtl:leading-loose"><Tx>{front.description}</Tx></p>
+            </div>
+
+            <div className="lg:col-span-5 lg:border-s lg:border-arc-blue/20 lg:ps-8">
+              <div className="text-xs font-semibold uppercase tracking-wider text-white/65 mb-4 rtl:text-sm">
+                {t('modules.fedByLabel')}
+              </div>
+              <ul className="flex flex-wrap gap-2">
+                {others.map((mod) => (
+                  <li
+                    key={mod.index}
+                    className="inline-flex items-center gap-2 rounded-lg border border-arc-blue/30 bg-arc-blue/10 px-3 py-1.5 text-sm text-white/85"
+                  >
+                    <span className="text-arc-blue-pale">{getIcon(moduleIcons[mod.index], 'w-4 h-4')}</span>
+                    {mod.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {items.map((mod, i) => (
+        {/* The other seven modules */}
+        <div className="flex flex-wrap justify-center gap-4">
+          {others.map((mod) => (
             <div
-              key={i}
-              className={`card-dark cursor-pointer group relative overflow-hidden transition-all duration-300 ${
-                active === i ? 'border-vara-teal/50' : ''
-              } ${moduleHighlight[i] ? 'border-vara-teal/20' : ''}`}
-              onClick={() => setActive(active === i ? null : i)}
-              style={{ transitionDelay: `${i * 0.05}s` }}
+              key={mod.index}
+              className="card-dark relative w-full md:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)]"
             >
-              <div
-                className="absolute top-4 end-4 text-xs font-mono font-semibold opacity-30"
-                style={{ color: moduleColors[i] }}
-              >
-                {moduleNumbers[i]}
+              <div className="absolute top-5 end-5 text-xs font-semibold tabular-nums text-white/45">{num(mod.index)}</div>
+              <div className="w-10 h-10 rounded-lg flex items-center justify-center mb-4 bg-arc-blue/15 border border-arc-blue/30 text-arc-blue-pale">
+                {getIcon(moduleIcons[mod.index])}
               </div>
-
-              <div
-                className="w-10 h-10 rounded-lg flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-110"
-                style={{
-                  background: `${moduleColors[i]}18`,
-                  border: `1px solid ${moduleColors[i]}30`,
-                  color: moduleColors[i],
-                }}
-              >
-                {moduleIcons[i]}
-              </div>
-
-              <h3 className="font-semibold text-white text-sm mb-1">{mod.name}</h3>
-              <div className="text-xs mb-3" style={{ color: `${moduleColors[i]}99` }}>
-                {mod.users}
-              </div>
-
-              <div
-                className="overflow-hidden transition-all duration-300"
-                style={{ maxHeight: active === i ? '200px' : '0px' }}
-              >
-                <p className="text-white/55 text-sm leading-relaxed pb-2">{mod.description}</p>
-              </div>
-
-              {active !== i && (
-                <div className="text-xs text-arc-blue/60 flex items-center gap-1 mt-1">
-                  <span>{t('modules.seeDetails')}</span>
-                  <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
-                </div>
-              )}
-
-              {moduleHighlight[i] && (
-                <div
-                  className="absolute inset-0 pointer-events-none rounded-xl"
-                  style={{ boxShadow: 'inset 0 0 30px rgba(0,194,203,0.04)' }}
-                />
-              )}
+              <h3 className="card-title text-[0.95rem] mb-1.5">{mod.name}</h3>
+              <div className="text-xs text-vara-teal mb-3 leading-relaxed">{mod.users}</div>
+              <p className="card-text"><Tx>{mod.description}</Tx></p>
             </div>
           ))}
+        </div>
+
+        {/* Platform capabilities */}
+        <div className="mt-14">
+          <div className="text-center mb-7">
+            <h3 className="text-xl md:text-2xl font-bold text-white mb-2">{t('modules.capabilitiesLabel')}</h3>
+            <p className="text-white/70 text-sm md:text-base">{t('modules.capabilitiesSubtitle')}</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {capabilities.map((cap, i) => (
+              <div key={i} className="card-dark">
+                <div className="flex items-center justify-between gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-vara-teal/10 border border-vara-teal/25 text-vara-teal">
+                    {getIcon(capabilityIcons[i])}
+                  </div>
+                  <StatusTag status={cap.status} />
+                </div>
+                <h4 className="card-title mb-2">{cap.name}</h4>
+                <p className="card-text"><Tx>{cap.description}</Tx></p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
