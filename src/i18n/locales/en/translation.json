@@ -23,7 +23,7 @@
     "badge": "For SAMA-regulated banks first",
     "headline1": "From your architecture",
     "headline2": "to compliance evidence.",
-    "subheadline": "ArcVara turns an enterprise's own architecture data into evidence for Saudi cybersecurity controls. One connected model links every finding to the system that caused it, the business capability it affects and the control it breaks.",
+    "subheadline": "ArcVara turns an enterprise's own architecture data into evidence for Saudi cybersecurity controls. One connected model covers the whole hybrid estate (own data centres, OCI, GCP, AWS, Azure and SaaS applications) and links every finding to the system that caused it, the business capability it affects and the control it breaks.",
     "ctaRegister": "Register your interest",
     "ctaHow": "See how it works",
     "stats": [
@@ -109,14 +109,14 @@
     "platformTagline": "Architecture-to-compliance evidence for Saudi regulated enterprises",
     "pillars": [
       {
-        "title": "One graph for the whole estate",
+        "title": "One model for the hybrid estate",
         "status": "poc",
-        "description": "Business capabilities, systems, subnets, ports and identities are held in one graph of nodes and edges. The proof of concept models a Saudi retail bank this way: 81 nodes, 109 relationships and 14 subnets."
+        "description": "Own data centres, OCI, GCP, AWS, Azure and SaaS applications such as ERP, CRM, core banking and Microsoft 365 style collaboration are held in one graph, with the business capabilities, systems, subnets, ports and identities in them. The model takes any mix of these. The proof of concept runs it on a modelled Saudi retail bank: 81 nodes, 109 relationships and 14 subnets."
       },
       {
-        "title": "Read-only imports in the first release",
+        "title": "How data gets in: file imports first",
         "status": "first",
-        "description": "The first release loads files your teams can already export: a CSV or XLSX template, a ServiceNow CMDB export, Palo Alto and Fortinet configurations, and AD and Entra exports. A bank can trial it without installing anything on its network. Live connectors are planned for V1."
+        "description": "The first release loads files your teams can already export: a CSV or XLSX template, a ServiceNow CMDB export, Palo Alto and Fortinet configurations, and AD and Entra exports. A bank can trial it without installing anything on its network. Connectors that read cloud tenancies and other sources automatically are planned for V1. This decides only how data arrives, not what the model covers."
       },
       {
         "title": "Six rule-based analysis engines",
@@ -124,9 +124,9 @@
         "description": "Compliance, identity, lateral movement, segmentation, data governance and diagnosis checks run over the same graph. The explanations are rule-based: a console lists each engine's diagnoses. A conversational AI assistant is planned as an optional add-on."
       },
       {
-        "title": "Designed to run inside your environment",
+        "title": "Installed in your environment",
         "status": "planned",
-        "description": "Customer releases are designed to run inside the customer's own environment, with read-only imports and no write access to customer systems. In that deployment, architecture metadata stays within the customer's boundary. This is planned packaging: the proof of concept today runs on modelled data only."
+        "description": "ArcVara is built to be installed in the client's environment: the client's data centre, the client's own cloud tenancy (OCI, GCP, AWS, Azure or a Saudi cloud provider, in an in-Kingdom region), or a mix of both. It uses no provider-specific managed service, so the same build runs in any of them. Imports are read-only, with no write access to client systems, and architecture metadata stays within the client's boundary. This is planned packaging: the proof of concept today runs on modelled data only."
       }
     ]
   },
@@ -153,7 +153,7 @@
       {
         "name": "Infrastructure & Cloud",
         "users": "Infrastructure · Cloud · DevOps teams",
-        "description": "An infrastructure canvas of environments, subnets, systems and connections, drawn from one graph. Imports of OCI, Azure and AWS exports are planned for V1."
+        "description": "The hybrid estate in one view: own data centres, OCI, GCP, AWS, Azure and SaaS applications, with their environments, subnets, systems and connections, drawn from one model. Imports of provider export files, and connectors that read them automatically, are planned for V1."
       },
       {
         "name": "Networking",
@@ -207,7 +207,7 @@
     "items": [
       {
         "title": "One connected model",
-        "description": "Business capabilities, systems, subnets, ports and identities live in one graph, so a finding can be traced up to the business capability and down to the port and the rule."
+        "description": "Own data centres, OCI, GCP, AWS, Azure and SaaS applications sit in one graph with the business capabilities, systems, subnets, ports and identities, so a finding can be traced up to the business capability and down to the port and the rule."
       },
       {
         "title": "Rules before AI",
@@ -215,7 +215,7 @@
       },
       {
         "title": "Import first, no agents",
-        "description": "The first release reads files your teams already export, so a bank can trial it without installing anything on its network. Discovery agents and live connectors are planned for V1."
+        "description": "The first release reads files your teams already export, so a bank can trial it without installing anything on its network. Discovery agents and connectors that read automatically are planned for V1. That is about how data gets in: the model covers data centres, cloud and SaaS from the start."
       },
       {
         "title": "Works alongside your tools",
@@ -226,8 +226,8 @@
         "description": "The control catalogue is held as data, so adding a framework is configuration work, not engineering work. First release: NCA ECC-2:2024, SAMA CSF, PCI DSS v4.0.1 and technical evidence for PDPL."
       },
       {
-        "title": "Inside your environment",
-        "description": "Customer releases are designed to run on-premises, inside the customer's own environment, with read-only imports and no write access to customer systems. A hosted option is under evaluation before it is offered."
+        "title": "Installed in your environment",
+        "description": "ArcVara is built to be installed in the client's environment (data centre or the client's own cloud tenancy, in an in-Kingdom region), or a mix of both. It uses no provider-specific managed service. Imports are read-only, with no write access to client systems."
       }
     ]
   },
@@ -306,50 +306,102 @@
     "residency": "Data residency is assessed against NDMO data-localisation requirements, with PDPL and the CST cloud regulation as related sources. It is not an ECC-2:2024 control. Stores are classified as in-region, out-of-region or unverified; cloud-protection controls follow NCA ECC-2:2024 subdomain 4-2."
   },
   "integrations": {
-    "sectionLabel": "Imports and connectors",
-    "title1": "Start with the files",
-    "titleGrad": "your teams already export.",
-    "subtitle": "Each importer and connector is a plug-in, so formats are added without touching the engines. The first release reads export files, read-only. Live connectors follow in V1.",
-    "footer": "The V1 and later platforms are planned integrations, not current ones. The proof of concept runs on modelled data and has not been connected to live customer infrastructure.",
-    "groups": [
-      {
-        "label": "First release",
-        "status": "first",
-        "note": "Read-only imports of files a bank's own teams can already export.",
-        "categories": [
-          { "category": "Any CMDB", "items": ["Generic CSV or XLSX template"] },
-          { "category": "ServiceNow", "items": ["CMDB export"] },
-          { "category": "Firewalls", "items": ["Palo Alto Networks configuration files", "Fortinet FortiGate configuration files"] },
-          { "category": "Identity", "items": ["Active Directory user and group exports", "Azure Entra ID user and group exports"] }
+    "sectionLabel": "Coverage and imports",
+    "title1": "The whole hybrid estate",
+    "titleGrad": "in one model.",
+    "subtitle": "Two separate questions: what the model covers, and how data gets into it. The model covers every part of the estate today, on the modelled bank. Data arrives through file imports first; connectors that read automatically are planned for V1.",
+    "footer": "Imports and connectors marked Planned are not available today. The proof of concept runs on modelled data and has not been connected to live client infrastructure.",
+    "when": { "v1": "V1", "later": "After V1" },
+    "coverage": {
+      "label": "What the model covers",
+      "status": "poc",
+      "note": "Every location is part of the same model, with its systems, networks, identities and data.",
+      "onprem": { "name": "Own data centres", "detail": "Primary and disaster recovery sites, and colocation" },
+      "cloud": {
+        "name": "Public cloud, in the bank's own tenancy",
+        "providers": [
+          { "name": "OCI", "detail": "Tenancies and compartments" },
+          { "name": "GCP", "detail": "Projects" },
+          { "name": "AWS", "detail": "Accounts" },
+          { "name": "Azure", "detail": "Subscriptions" }
         ]
       },
-      {
-        "label": "V1",
-        "status": "planned",
-        "note": "More import formats, then live connectors.",
-        "categories": [
-          { "category": "Firewalls and network", "items": ["Check Point", "Cisco ASA and FTD", "F5 BIG-IP"] },
-          { "category": "Cloud", "items": ["OCI exports", "Microsoft Azure exports", "AWS exports"] },
-          { "category": "Identity", "items": ["Okta"] }
-        ]
-      },
-      {
-        "label": "After V1",
-        "status": "planned",
-        "note": "R&D pipeline, scoped and scheduled later.",
-        "categories": [
-          { "category": "Cloud and containers", "items": ["GCP", "Red Hat OpenShift", "Kubernetes"] },
-          { "category": "On-premises and network", "items": ["SNMP-based network discovery", "VLANs", "LAN, WAN and MAN topology", "Server inventory"] },
-          { "category": "Identity and directory", "items": ["LDAP"] },
-          { "category": "CI/CD and DevOps", "items": ["Jenkins", "GitLab CI", "GitHub Actions", "ArgoCD"] },
-          { "category": "API management and middleware", "items": ["Kong", "Apigee", "AWS API Gateway", "MuleSoft", "WSO2", "IBM MQ"] },
-          { "category": "SIEM and monitoring", "items": ["IBM QRadar", "Splunk", "Datadog", "Grafana", "ELK Stack"] },
-          { "category": "ERP", "items": ["SAP S/4HANA", "Oracle ERP"] },
-          { "category": "Extended security", "items": ["Palo Alto Panorama", "WAF platforms"] },
-          { "category": "Diagramming import", "items": ["draw.io", "Visio", "Lucidchart"] }
-        ]
-      }
-    ]
+      "saas": { "name": "SaaS and enterprise applications", "detail": "ERP, CRM, core banking and Microsoft 365 style collaboration, whether installed, vendor-hosted or SaaS" },
+      "more": "Saudi cloud providers and vendor-hosted systems are modelled in the same way.",
+      "boundaryTitle": "SaaS and vendor-hosted systems",
+      "boundary": "ArcVara assesses the bank's side only: where the data sits, the connection to it, single sign-on, which data goes to it and the vendor record. It does not assess the vendor's own platform."
+    },
+    "intake": {
+      "label": "How data gets in",
+      "note": "File imports first, read-only. Connectors that read a source automatically are planned for V1. The status says when each import or connector arrives; it does not change what the model covers.",
+      "groups": [
+        {
+          "category": "Any location: CMDB and generic template",
+          "note": "In the first release, systems in a data centre, a cloud tenancy or a SaaS application are loaded this way.",
+          "items": [
+            { "name": "Generic CSV or XLSX template", "status": "first" },
+            { "name": "ServiceNow CMDB export", "status": "first" }
+          ]
+        },
+        {
+          "category": "Identity",
+          "items": [
+            { "name": "Active Directory user and group exports", "status": "first" },
+            { "name": "Azure Entra ID user and group exports", "status": "first" },
+            { "name": "Okta", "when": "v1", "status": "planned" },
+            { "name": "LDAP", "when": "later", "status": "planned" }
+          ]
+        },
+        {
+          "category": "Firewalls and network",
+          "items": [
+            { "name": "Palo Alto Networks configuration files", "status": "first" },
+            { "name": "Fortinet FortiGate configuration files", "status": "first" },
+            { "name": "Check Point, Cisco ASA and FTD, F5 BIG-IP", "when": "v1", "status": "planned" },
+            { "name": "Palo Alto Panorama, WAF platforms", "when": "later", "status": "planned" }
+          ]
+        },
+        {
+          "category": "Own data centres",
+          "note": "First release: loaded through the CMDB, firewall and identity imports. Automatic discovery comes later.",
+          "items": [
+            { "name": "SNMP-based network discovery", "when": "later", "status": "planned" },
+            { "name": "VLANs and LAN, WAN, MAN topology", "when": "later", "status": "planned" },
+            { "name": "Server inventory", "when": "later", "status": "planned" }
+          ]
+        },
+        {
+          "category": "Public cloud",
+          "note": "First release: loaded through the generic template or a CMDB export. Provider imports and connectors follow.",
+          "items": [
+            { "name": "OCI", "detail": "Export files, then a live connector", "when": "v1", "status": "planned" },
+            { "name": "GCP", "detail": "Export files, then a live connector", "when": "v1", "status": "planned" },
+            { "name": "AWS", "detail": "Export files, then a live connector", "when": "v1", "status": "planned" },
+            { "name": "Azure", "detail": "Export files, then a live connector", "when": "v1", "status": "planned" }
+          ]
+        },
+        {
+          "category": "SaaS and enterprise applications",
+          "note": "First release: recorded through the generic template. Product connectors come later.",
+          "items": [
+            { "name": "SAP S/4HANA", "when": "later", "status": "planned" },
+            { "name": "Oracle ERP", "when": "later", "status": "planned" }
+          ]
+        }
+      ]
+    },
+    "later": {
+      "label": "More sources after V1",
+      "status": "planned",
+      "note": "R&D pipeline, scoped and scheduled later.",
+      "categories": [
+        { "category": "Containers", "items": ["Red Hat OpenShift", "Kubernetes"] },
+        { "category": "CI/CD and DevOps", "items": ["Jenkins", "GitLab CI", "GitHub Actions", "ArgoCD"] },
+        { "category": "API management and middleware", "items": ["Kong", "Apigee", "AWS API Gateway", "MuleSoft", "WSO2", "IBM MQ"] },
+        { "category": "SIEM and monitoring", "items": ["IBM QRadar", "Splunk", "Datadog", "Grafana", "ELK Stack"] },
+        { "category": "Diagramming import", "items": ["draw.io", "Visio", "Lucidchart"] }
+      ]
+    }
   },
   "team": {
     "sectionLabel": "The team",
@@ -400,7 +452,7 @@
       "Networking",
       "All 8 modules"
     ],
-    "companyLinks": ["About", "Team", "Regulatory mapping", "Imports and connectors"],
+    "companyLinks": ["About", "Team", "Regulatory mapping", "Coverage and imports"],
     "registerInterest": "Register your interest",
     "location": "Saudi Arabia",
     "copyright": "© {{year}} ArcVara. All rights reserved.",
