@@ -86,9 +86,9 @@
         "sub": "SAR 2,000 to 3,000 per incident"
       },
       {
-        "metric": "Within months",
-        "description": "architecture documentation drifts from reality",
-        "sub": "so every audit starts from stale answers"
+        "metric": "Out of date on arrival",
+        "description": "evidence assembled by hand describes the estate as it was",
+        "sub": "so each audit starts by rebuilding it"
       }
     ]
   },
