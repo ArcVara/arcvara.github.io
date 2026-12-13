@@ -15,15 +15,18 @@ export default {
           DEFAULT: '#1A7FAD',
           light: '#2191C3',
           dark: '#156890',
+          pale: '#8FC7E3',
         },
         'vara-teal': {
           DEFAULT: '#00C2CB',
           light: '#20D4DD',
           dark: '#009ea6',
+          deep: '#00838A',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        sans: ['Inter', 'Cairo', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        arabic: ['Cairo', 'Inter', 'Segoe UI', 'sans-serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
       animation: {
