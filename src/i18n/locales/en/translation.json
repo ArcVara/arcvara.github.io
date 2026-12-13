@@ -339,7 +339,7 @@
         "note": "R&D pipeline, scoped and scheduled later.",
         "categories": [
           { "category": "Cloud and containers", "items": ["GCP", "Red Hat OpenShift", "Kubernetes"] },
-          { "category": "On-premises and network", "items": ["SNMP-based network discovery", "VLANs", "LAN, WAN and MAN topology"] },
+          { "category": "On-premises and network", "items": ["SNMP-based network discovery", "VLANs", "LAN, WAN and MAN topology", "Server inventory"] },
           { "category": "Identity and directory", "items": ["LDAP"] },
           { "category": "CI/CD and DevOps", "items": ["Jenkins", "GitLab CI", "GitHub Actions", "ArgoCD"] },
           { "category": "API management and middleware", "items": ["Kong", "Apigee", "AWS API Gateway", "MuleSoft", "WSO2", "IBM MQ"] },
