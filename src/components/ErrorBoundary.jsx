@@ -8,7 +8,7 @@ export default class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error, info) {
-    console.error('Arcvara render error:', error, info)
+    console.error('ArcVara render error:', error, info)
   }
 
   render() {
