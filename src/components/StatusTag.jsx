@@ -10,9 +10,9 @@ const styles = {
 // Small label that says whether something exists in the proof of concept,
 // belongs to the first release, or is planned.
 // An optional prefix names the release, for example "V1 · Planned".
-export default function StatusTag({ status, prefix, className = '' }) {
+export default function StatusTag({ status, prefix }) {
   const { t } = useTranslation()
   if (!styles[status]) return null
   const label = t(`status.${status}`)
-  return <span className={`${styles[status]} ${className}`}>{prefix ? `${prefix} · ${label}` : label}</span>
+  return <span className={styles[status]}>{prefix ? `${prefix} · ${label}` : label}</span>
 }

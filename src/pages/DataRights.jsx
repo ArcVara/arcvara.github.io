@@ -32,7 +32,7 @@ export default function DataRights() {
         <h1 className="text-4xl font-bold text-white mb-2">{t('legal.dataRights.title')}</h1>
         <p className="text-white/65 text-sm mb-12">{t('legal.lastUpdated')}</p>
 
-        <div className="prose-legal">
+        <div>
           {sections.map((section, i) => (
             <LegalSection key={i} title={section.title}>
               {section.paragraphs?.map((p, j) => <p key={j}>{p}</p>)}

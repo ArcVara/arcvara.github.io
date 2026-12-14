@@ -1,11 +1,8 @@
 // Outline icons used across the sections (24x24, drawn with the current text colour).
 function Icon({ d, className = 'w-6 h-6' }) {
-  const paths = Array.isArray(d) ? d : [d]
   return (
     <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-      {paths.map((p, i) => (
-        <path key={i} strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={p} />
-      ))}
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={d} />
     </svg>
   )
 }
@@ -38,5 +35,3 @@ const paths = {
 export function getIcon(name, className) {
   return <Icon d={paths[name]} className={className} />
 }
-
-export default Icon

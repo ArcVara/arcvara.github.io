@@ -1,21 +1,21 @@
 const nodes = [
-  { id: 0, x: 15, y: 20, r: 0.9, type: 'main' },
-  { id: 1, x: 35, y: 10, r: 0.6, type: 'mid' },
-  { id: 2, x: 55, y: 25, r: 0.9, type: 'main' },
-  { id: 3, x: 75, y: 15, r: 0.55, type: 'small' },
-  { id: 4, x: 85, y: 35, r: 0.7, type: 'mid' },
-  { id: 5, x: 20, y: 50, r: 0.7, type: 'mid' },
-  { id: 6, x: 40, y: 60, r: 0.55, type: 'small' },
-  { id: 7, x: 65, y: 55, r: 0.9, type: 'main' },
-  { id: 8, x: 80, y: 65, r: 0.6, type: 'mid' },
-  { id: 9, x: 10, y: 75, r: 0.55, type: 'small' },
-  { id: 10, x: 30, y: 80, r: 0.7, type: 'mid' },
-  { id: 11, x: 50, y: 85, r: 0.55, type: 'small' },
-  { id: 12, x: 70, y: 80, r: 0.8, type: 'main' },
-  { id: 13, x: 90, y: 75, r: 0.55, type: 'small' },
-  { id: 14, x: 5, y: 45, r: 0.45, type: 'small' },
-  { id: 15, x: 95, y: 50, r: 0.45, type: 'small' },
-  { id: 16, x: 45, y: 40, r: 0.55, type: 'small' },
+  { id: 0, x: 15, y: 20, r: 0.9 },
+  { id: 1, x: 35, y: 10, r: 0.6 },
+  { id: 2, x: 55, y: 25, r: 0.9 },
+  { id: 3, x: 75, y: 15, r: 0.55 },
+  { id: 4, x: 85, y: 35, r: 0.7 },
+  { id: 5, x: 20, y: 50, r: 0.7 },
+  { id: 6, x: 40, y: 60, r: 0.55 },
+  { id: 7, x: 65, y: 55, r: 0.9 },
+  { id: 8, x: 80, y: 65, r: 0.6 },
+  { id: 9, x: 10, y: 75, r: 0.55 },
+  { id: 10, x: 30, y: 80, r: 0.7 },
+  { id: 11, x: 50, y: 85, r: 0.55 },
+  { id: 12, x: 70, y: 80, r: 0.8 },
+  { id: 13, x: 90, y: 75, r: 0.55 },
+  { id: 14, x: 5, y: 45, r: 0.45 },
+  { id: 15, x: 95, y: 50, r: 0.45 },
+  { id: 16, x: 45, y: 40, r: 0.55 },
 ]
 
 const edges = [
@@ -58,20 +58,16 @@ export default function GraphBackground() {
         })}
 
         {nodes.map((node) => {
-          const isHub = node.type === 'hub'
           const delay = (node.id * 0.4) % 3
           return (
-            <g key={`node-${node.id}`}>
-              {isHub && <circle cx={node.x} cy={node.y} r={node.r * 2.6} fill="#00C2CB" opacity="0.08" />}
-              <circle
-                cx={node.x}
-                cy={node.y}
-                r={node.r}
-                fill={isHub ? '#00C2CB' : '#1A7FAD'}
-                style={{ animation: `nodePulse ${4 + (node.id % 3)}s ease-in-out ${delay}s infinite` }}
-              />
-              {isHub && <circle cx={node.x} cy={node.y} r={node.r * 0.4} fill="#0D1F3C" />}
-            </g>
+            <circle
+              key={`node-${node.id}`}
+              cx={node.x}
+              cy={node.y}
+              r={node.r}
+              fill="#1A7FAD"
+              style={{ animation: `nodePulse ${4 + (node.id % 3)}s ease-in-out ${delay}s infinite` }}
+            />
           )
         })}
       </svg>
