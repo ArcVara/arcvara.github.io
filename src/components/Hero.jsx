@@ -82,7 +82,7 @@ export default function Hero({ onDemoClick }) {
             return (
               <div
                 key={stat.label}
-                className="flex flex-col-reverse justify-end rounded-xl border border-arc-blue/20 bg-navy-card/70 backdrop-blur-sm px-5 py-4"
+                className="flex flex-col-reverse justify-end rounded-xl border border-arc-blue/20 bg-navy-card/70 backdrop-blur-xs px-5 py-4"
               >
                 <dt className="text-sm text-white/70 mt-1 leading-snug">{stat.label}</dt>
                 <dd className={`font-bold text-vara-teal ${isNumber ? 'text-3xl' : 'text-lg leading-tight py-1 lg:text-xl lg:leading-9 lg:py-0'}`}>{stat.value}</dd>

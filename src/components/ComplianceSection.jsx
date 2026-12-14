@@ -44,7 +44,7 @@ export default function ComplianceSection() {
                 {group.items.map((fw) => (
                   <li key={fw.code} className="flex items-start gap-3">
                     <span
-                      className={`mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0 ${group.status === 'first' ? 'bg-vara-teal' : 'bg-arc-blue-pale/70'}`}
+                      className={`mt-2 w-1.5 h-1.5 rounded-full shrink-0 ${group.status === 'first' ? 'bg-vara-teal' : 'bg-arc-blue-pale/70'}`}
                     />
                     <div className="min-w-0">
                       <div className={`font-semibold text-sm leading-snug ${group.status === 'first' ? 'text-white' : 'text-white/90'}`}>
@@ -70,7 +70,7 @@ export default function ComplianceSection() {
                 </span>
                 <span className="text-white/90 text-sm font-medium leading-relaxed"><Tx>{item.control}</Tx></span>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x md:rtl:divide-x-reverse divide-arc-blue/15">
+              <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-arc-blue/15">
                 <div className="px-5 md:px-6 py-4">
                   <div className="text-sm text-white/70 mb-2 flex items-center gap-2 font-semibold">
                     <span className="w-2 h-2 rounded-full bg-white/40 inline-block" />
@@ -83,7 +83,7 @@ export default function ComplianceSection() {
                     <span className="w-2 h-2 rounded-full bg-vara-teal inline-block" />
                     {t('compliance.automatedLabel')}
                   </div>
-                  <p className="card-text !text-white/85"><Tx>{item.automated}</Tx></p>
+                  <p className="card-text text-white/85!"><Tx>{item.automated}</Tx></p>
                 </div>
               </div>
             </div>
@@ -97,7 +97,7 @@ export default function ComplianceSection() {
           <h3 className="text-sm font-bold text-arc-blue-pale uppercase tracking-wider mb-2 rtl:text-base">
             {t('compliance.residencyTitle')}
           </h3>
-          <p className="card-text !text-white/80"><Tx>{t('compliance.residency')}</Tx></p>
+          <p className="card-text text-white/80!"><Tx>{t('compliance.residency')}</Tx></p>
         </div>
       </div>
     </section>

@@ -28,7 +28,7 @@ export default function ProblemSection() {
           {problems.map((p, i) => (
             <div key={i} className="card-dark">
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-arc-blue/15 border border-arc-blue/30 flex items-center justify-center text-arc-blue-pale">
+                <div className="shrink-0 w-10 h-10 rounded-lg bg-arc-blue/15 border border-arc-blue/30 flex items-center justify-center text-arc-blue-pale">
                   {getIcon(problemIcons[i])}
                 </div>
                 <div>
@@ -41,9 +41,9 @@ export default function ProblemSection() {
           ))}
         </div>
 
-        <div className="border border-arc-blue/20 rounded-2xl p-7 md:p-9 bg-navy-card/60 backdrop-blur-sm">
-          <div className="section-label text-center !mb-8">{t('problem.costLabel')}</div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 md:divide-x md:rtl:divide-x-reverse divide-arc-blue/15">
+        <div className="border border-arc-blue/20 rounded-2xl p-7 md:p-9 bg-navy-card/60 backdrop-blur-xs">
+          <div className="section-label text-center mb-8!">{t('problem.costLabel')}</div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 md:divide-x divide-arc-blue/15">
             {costs.map((c, i) => (
               <div key={i} className="text-center md:px-4">
                 <div className="text-3xl font-bold text-vara-teal mb-2">{c.metric}</div>

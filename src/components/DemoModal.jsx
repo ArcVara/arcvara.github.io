@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { CONTACT_EMAIL } from '../config/contact'
 
 const inputClass =
-  'w-full bg-navy border border-arc-blue/40 rounded-lg px-4 py-2.5 text-sm text-white placeholder-white/45 focus:outline-none focus:border-vara-teal focus:ring-1 focus:ring-vara-teal transition-colors'
+  'w-full bg-navy border border-arc-blue/40 rounded-lg px-4 py-2.5 text-sm text-white placeholder:text-white/45 focus:outline-hidden focus:border-vara-teal focus:ring-1 focus:ring-vara-teal transition-colors'
 const labelClass = 'block text-xs rtl:text-sm text-white/75 mb-1.5'
 
 export default function DemoModal({ open, onClose }) {
@@ -61,7 +61,7 @@ export default function DemoModal({ open, onClose }) {
       aria-labelledby="demo-title"
       aria-hidden={!open}
     >
-      <div className="absolute inset-0 bg-navy-dark/90 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-navy-dark/90 backdrop-blur-xs" onClick={onClose} />
 
       <div
         className={`relative z-10 w-full max-w-lg max-h-[calc(100vh-2rem)] overflow-y-auto bg-navy-card border border-arc-blue/30 rounded-2xl shadow-2xl transition-all duration-300 ${

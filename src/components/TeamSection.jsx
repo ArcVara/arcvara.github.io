@@ -37,7 +37,7 @@ export default function TeamSection() {
           ))}
         </div>
 
-        <div className="border border-arc-blue/20 rounded-2xl px-6 md:px-8 py-7 bg-navy-card/60 backdrop-blur-sm">
+        <div className="border border-arc-blue/20 rounded-2xl px-6 md:px-8 py-7 bg-navy-card/60 backdrop-blur-xs">
           <div className="text-xs text-white/65 font-semibold uppercase tracking-widest text-center mb-5 rtl:text-sm">
             {t('team.credentialsLabel')}
           </div>

@@ -24,7 +24,7 @@ function CoverageCard({ icon, name, detail, children }) {
   return (
     <div className="rounded-xl border border-vara-teal/30 bg-navy-dark/60 p-5 h-full">
       <div className="flex items-center gap-3 mb-3">
-        <span className="flex-shrink-0 w-10 h-10 rounded-lg bg-vara-teal/10 border border-vara-teal/25 flex items-center justify-center text-vara-teal">
+        <span className="shrink-0 w-10 h-10 rounded-lg bg-vara-teal/10 border border-vara-teal/25 flex items-center justify-center text-vara-teal">
           {getIcon(icon, 'w-5 h-5')}
         </span>
         <h4 className="card-title text-base">{name}</h4>
@@ -110,7 +110,7 @@ export default function IntegrationsSection() {
 
           <div className="mt-5 rounded-xl border border-arc-blue/25 bg-arc-blue/10 px-5 py-4">
             <h4 className="text-sm font-bold text-arc-blue-pale mb-1.5 rtl:text-base">{coverage.boundaryTitle}</h4>
-            <p className="card-text !text-white/80">{coverage.boundary}</p>
+            <p className="card-text text-white/80!">{coverage.boundary}</p>
           </div>
         </div>
 

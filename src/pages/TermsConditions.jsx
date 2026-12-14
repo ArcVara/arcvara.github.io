@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { CONTACT_EMAIL } from '../config/contact'
 import { LegalFooter } from './PrivacyPolicy'
@@ -76,7 +76,7 @@ function SubList({ items }) {
     <ul className="space-y-2 ms-4">
       {items.map((item, i) => (
         <li key={i} className="flex gap-3">
-          <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-vara-teal flex-shrink-0" />
+          <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-vara-teal shrink-0" />
           <span>{item}</span>
         </li>
       ))}
