@@ -29,14 +29,14 @@ export default function Hero({ onDemoClick }) {
             </div>
 
             {/* Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-[2.75rem] xl:text-[3.5rem] font-bold leading-[1.12] tracking-tight mb-7 text-balance">
+            <h1 className="text-4xl sm:text-5xl lg:text-[2.75rem] xl:text-[3.5rem] font-bold leading-[1.12] sm:leading-none tracking-tight mb-7 text-balance">
               <span className="text-white">{t('hero.headline1')}</span>
               <br />
               <span className="text-gradient">{t('hero.headline2')}</span>
             </h1>
 
             {/* Subheadline */}
-            <p className="text-lg md:text-xl text-white/75 max-w-2xl mb-10 leading-relaxed">
+            <p className="text-lg md:text-xl text-white/75 max-w-2xl mb-10 leading-relaxed md:leading-7">
               {t('hero.subheadline')}
             </p>
 

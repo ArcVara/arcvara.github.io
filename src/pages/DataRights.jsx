@@ -38,7 +38,7 @@ export default function DataRights() {
               {section.paragraphs?.map((p, j) => <p key={j}>{p}</p>)}
               {section.list && <SubList items={section.list} />}
               {section.requestBox && (
-                <div className="bg-navy-card border border-arc-blue/15 rounded-xl p-5 my-4">
+                <div className="bg-navy-card border border-arc-blue/15 rounded-xl p-5">
                   <p className="text-white/80 font-medium mb-1">{section.requestBox.title}</p>
                   <a href={`mailto:${CONTACT_EMAIL}`} className="ltr-inline text-vara-teal hover:underline text-sm">
                     {CONTACT_EMAIL}

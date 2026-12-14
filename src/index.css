@@ -55,15 +55,6 @@
     letter-spacing: 0 !important;
   }
 
-  html[lang="ar"] h1,
-  html[lang="ar"] h2 {
-    line-height: 1.4;
-  }
-
-  html[lang="ar"] h3 {
-    line-height: 1.55;
-  }
-
   button:not(:disabled) {
     cursor: pointer;
   }
@@ -107,12 +98,12 @@
   }
 
   .section-title {
-    @apply text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight tracking-tight;
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight md:leading-10 lg:leading-none tracking-tight;
     text-wrap: balance;
   }
 
   .section-subtitle {
-    @apply text-base md:text-lg text-white/70 leading-relaxed;
+    @apply text-base md:text-lg text-white/70 leading-relaxed md:leading-7;
     text-wrap: pretty;
   }
 
@@ -246,4 +237,15 @@
     opacity: 1;
     transform: none;
   }
+}
+
+/* Arabic headings need more line height than the heading utilities give.
+   These rules sit outside the layers so that they win over the utilities. */
+html[lang="ar"] h1,
+html[lang="ar"] h2 {
+  line-height: 1.4;
+}
+
+html[lang="ar"] h3 {
+  line-height: 1.55;
 }

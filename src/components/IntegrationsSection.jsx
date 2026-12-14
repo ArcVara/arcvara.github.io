@@ -15,7 +15,7 @@ function PanelHeader({ label, status, note }) {
         <h3 className="text-xl md:text-2xl font-bold text-white">{label}</h3>
         {status ? <StatusTag status={status} /> : null}
       </div>
-      {note ? <p className="text-white/70 text-sm md:text-base mt-2 max-w-3xl leading-relaxed">{note}</p> : null}
+      {note ? <p className="text-white/70 text-sm md:text-base mt-2 max-w-3xl leading-relaxed md:leading-6">{note}</p> : null}
     </div>
   )
 }
@@ -27,7 +27,7 @@ function CoverageCard({ icon, name, detail, children }) {
         <span className="shrink-0 w-10 h-10 rounded-lg bg-vara-teal/10 border border-vara-teal/25 flex items-center justify-center text-vara-teal">
           {getIcon(icon, 'w-5 h-5')}
         </span>
-        <h4 className="card-title text-base">{name}</h4>
+        <h4 className="card-title text-base leading-6">{name}</h4>
       </div>
       {detail ? <p className="card-text">{detail}</p> : null}
       {children}

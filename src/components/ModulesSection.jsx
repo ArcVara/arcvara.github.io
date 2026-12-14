@@ -53,7 +53,7 @@ export default function ModulesSection() {
               <div className="flex items-start gap-4">
                 <div className="icon-tile">{getIcon(moduleIcons[FRONT_DOOR], 'w-7 h-7')}</div>
                 <div className="min-w-0">
-                  <h3 className="text-xl md:text-2xl font-bold text-white leading-snug mb-1">{front.name}</h3>
+                  <h3 className="text-xl md:text-2xl font-bold text-white leading-snug md:leading-8 mb-1">{front.name}</h3>
                   <div className="text-sm text-vara-teal">{front.users}</div>
                 </div>
               </div>

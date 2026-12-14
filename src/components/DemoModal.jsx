@@ -171,7 +171,7 @@ export default function DemoModal({ open, onClose }) {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
                 </button>
-                <p className="text-white/65 text-xs rtl:text-sm text-center leading-relaxed">{t('demo.mailNote')}</p>
+                <p className="text-white/65 text-xs rtl:text-sm text-center leading-relaxed rtl:leading-5">{t('demo.mailNote')}</p>
               </form>
 
               <p className="text-white/65 text-xs rtl:text-sm text-center mt-4">
