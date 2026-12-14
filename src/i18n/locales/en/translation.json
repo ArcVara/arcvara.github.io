@@ -111,7 +111,7 @@
       {
         "title": "One model for the hybrid estate",
         "status": "poc",
-        "description": "Own data centres, OCI, GCP, AWS, Azure and SaaS applications such as ERP, CRM, core banking and Microsoft 365 style collaboration are held in one graph, with the business capabilities, systems, subnets, ports and identities in them. The model takes any mix of these. The proof of concept runs it on a modelled Saudi retail bank: 88 nodes, 116 relationships and 15 subnets across 8 locations."
+        "description": "Own data centres, OCI, GCP, AWS, Azure and SaaS applications such as ERP, CRM, core banking and Microsoft 365 style collaboration are held in one graph, with the business capabilities, systems, subnets, ports and identities in them. The model takes any mix of these. The proof of concept runs it on a modelled Saudi retail bank: 91 nodes, 119 relationships and 17 subnets across 10 locations."
       },
       {
         "title": "How data gets in: file imports first",
@@ -126,7 +126,7 @@
       {
         "title": "Installed in your environment",
         "status": "planned",
-        "description": "ArcVara is built to be installed in the client's environment: the client's data centre, the client's own cloud tenancy (OCI, GCP, AWS, Azure or a Saudi cloud provider, in an in-Kingdom region), or a mix of both. It uses no provider-specific managed service, so the same build runs in any of them. Imports are read-only, with no write access to client systems, and architecture metadata stays within the client's boundary. This is planned packaging: the proof of concept today runs on modelled data only."
+        "description": "ArcVara is built to be installed on-premises, in the client's environment: the client's data centre, the client's own cloud tenancy (OCI, GCP, AWS, Azure or a Saudi cloud provider, in an in-Kingdom region), or a mix of both. It uses no provider-specific managed service, so the same build runs in any of them. Imports are read-only, with no write access to client systems, and architecture metadata stays within the client's boundary. A hosted option is under evaluation. This is planned packaging: the proof of concept today runs on modelled data only."
       }
     ]
   },
@@ -153,7 +153,7 @@
       {
         "name": "Infrastructure & Cloud",
         "users": "Infrastructure · Cloud · DevOps teams",
-        "description": "The hybrid estate in one view: own data centres, OCI, GCP, AWS, Azure and SaaS applications, with their environments, subnets, systems and connections, drawn from one model. Imports of provider export files, and connectors that read them automatically, are planned: OCI, AWS and Azure in V1, GCP after V1."
+        "description": "The hybrid estate in one view: own data centres, OCI, GCP, AWS, Azure and SaaS applications, with their environments, subnets, systems and connections, drawn from one model. Imports of provider export files, and connectors that read them automatically, are planned for V1: OCI, GCP, AWS and Azure."
       },
       {
         "name": "Networking",
@@ -287,13 +287,6 @@
         "automated": "Flags unregistered or non-compliant assets and checks the estate against approved designs; continuous cloud reads with V1 connectors."
       },
       {
-        "framework": "SAMA CSF",
-        "clause": "3.3.3",
-        "control": "Asset Management",
-        "manual": "Keeping a CMDB current across physical and virtual layers is a permanent manual chore.",
-        "automated": "Tracks software versions, operating systems, open ports and hardware from CMDB imports, and continuously once connectors arrive."
-      },
-      {
         "framework": "NCA ECC-2:2024",
         "clause": "4-1",
         "control": "Third-Party Cybersecurity",
@@ -375,7 +368,7 @@
           "note": "First release: loaded through the generic template or a CMDB export. Provider imports and connectors follow.",
           "items": [
             { "name": "OCI", "detail": "Export files, then a live connector", "when": "v1", "status": "planned" },
-            { "name": "GCP", "detail": "Export files, then a live connector", "when": "later", "status": "planned" },
+            { "name": "GCP", "detail": "Export files, then a live connector", "when": "v1", "status": "planned" },
             { "name": "AWS", "detail": "Export files, then a live connector", "when": "v1", "status": "planned" },
             { "name": "Azure", "detail": "Export files, then a live connector", "when": "v1", "status": "planned" }
           ]
