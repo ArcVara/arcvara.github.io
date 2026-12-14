@@ -41,11 +41,10 @@
     "title2": "after the fact",
     "subtitle": "Regulated banks must show regulators, for every control, that it is met and where. Today that evidence is assembled by hand from many sources, and each tool sees only part of the picture.",
     "costLabel": "What it costs a regulated institution",
-    "costNote": "Figures are founder estimates, based on GCC senior engineer rates of about SAR 200 an hour and senior architect cost of about SAR 15,000 a week.",
     "items": [
       {
         "tool": "Enterprise architecture tools",
-        "examples": "SAP LeanIX, Ardoq",
+        "examples": "Application portfolios, capability maps",
         "gap": "Model applications and business capabilities, mostly kept up to date by hand."
       },
       {
@@ -55,7 +54,7 @@
       },
       {
         "tool": "Network policy tools",
-        "examples": "Tufin, SolarWinds",
+        "examples": "Firewall policy management, network monitoring",
         "gap": "Hold network topology and firewall rules, usually without the business context or a link to the control catalogue."
       },
       {
@@ -76,19 +75,16 @@
     ],
     "costs": [
       {
-        "metric": "4 to 6 weeks",
-        "description": "of senior architect time for one SAMA or NCA compliance audit cycle",
-        "sub": "SAR 60,000 to 90,000 per audit in staff time"
+        "metric": "Senior architect time",
+        "description": "goes into each SAMA or NCA compliance audit cycle, to assemble the evidence by hand"
       },
       {
-        "metric": "10 to 15 hours",
-        "description": "of senior engineer time to trace one multi-system failure",
-        "sub": "SAR 2,000 to 3,000 per incident"
+        "metric": "Senior engineer time",
+        "description": "goes into tracing each failure that crosses several systems"
       },
       {
         "metric": "Out of date on arrival",
-        "description": "evidence assembled by hand describes the estate as it was",
-        "sub": "so each audit starts by rebuilding it"
+        "description": "evidence assembled by hand describes the estate as it was, so each audit starts by rebuilding it"
       }
     ]
   },
@@ -116,17 +112,17 @@
       {
         "title": "How data gets in: file imports first",
         "status": "first",
-        "description": "The first release loads files your teams can already export: a CSV or XLSX template, a ServiceNow CMDB export, Palo Alto and Fortinet configurations, and AD and Entra exports. A bank can trial it without installing anything on its network. Connectors that read cloud tenancies and other sources automatically are planned for V1. This decides only how data arrives, not what the model covers."
+        "description": "The first release loads files your teams can already export: a CSV or XLSX template, a ServiceNow CMDB export, Palo Alto and Fortinet configurations, and AD and Entra exports. Imports are read-only: ArcVara reads the files and never writes to the systems they came from. A bank can trial it without installing anything on its network. Connectors that read cloud tenancies and other sources automatically are planned for V1, with read-only accounts and read-only scopes. This decides only how data arrives, not what the model covers."
       },
       {
         "title": "Six rule-based analysis engines",
         "status": "poc",
-        "description": "Compliance, identity, lateral movement, segmentation, data governance and diagnosis checks run over the same graph. The explanations are rule-based: a console lists each engine's diagnoses. A conversational AI assistant is planned as an optional add-on."
+        "description": "Compliance, identity, lateral movement, segmentation, data governance and diagnosis checks run over the same graph. The explanations are rule-based: a console lists each engine's diagnoses. A conversational AI assistant is planned as an optional add-on. It will explain and answer only, and take no action in any customer system."
       },
       {
         "title": "Installed in your environment",
         "status": "planned",
-        "description": "ArcVara is built to be installed on-premises, in the client's environment: the client's data centre, the client's own cloud tenancy (OCI, GCP, AWS, Azure or a Saudi cloud provider, in an in-Kingdom region), or a mix of both. It uses no provider-specific managed service, so the same build runs in any of them. Imports are read-only, with no write access to client systems, and architecture metadata stays within the client's boundary. A hosted option is under evaluation. This is planned packaging: the proof of concept today runs on modelled data only."
+        "description": "ArcVara is built to be installed on-premises, in the client's environment: the client's data centre, the client's own cloud tenancy (OCI, GCP, AWS, Azure or a Saudi cloud provider, in an in-Kingdom region), or a mix of both. It uses no provider-specific managed service, so the same build runs in any of them. ArcVara is read-only: it reads and reports, and never changes, configures or writes to a client system. The only thing it may send out is a notification. Architecture metadata stays within the client's boundary. A hosted option is under evaluation. This is planned packaging: the proof of concept today runs on modelled data only."
       }
     ]
   },
@@ -153,12 +149,12 @@
       {
         "name": "Infrastructure & Cloud",
         "users": "Infrastructure · Cloud · DevOps teams",
-        "description": "The hybrid estate in one view: own data centres, OCI, GCP, AWS, Azure and SaaS applications, with their environments, subnets, systems and connections, drawn from one model. Imports of provider export files, and connectors that read them automatically, are planned for V1: OCI, GCP, AWS and Azure."
+        "description": "The hybrid estate in one view: own data centres, OCI, GCP, AWS, Azure and SaaS applications, with their environments, subnets, systems and connections, drawn from one model. Imports of provider export files, and connectors that read them automatically, are planned for V1: OCI, GCP, AWS and Azure. Both are read-only."
       },
       {
         "name": "Networking",
         "users": "Network engineers · Security teams",
-        "description": "Subnets, zones, routes and catalogued ports, with a zone policy that sets tiers, required controls and allowed ingress for each network zone. Firewall configuration imports arrive in the first release."
+        "description": "Subnets, zones, routes and catalogued ports, with a zone policy that sets tiers, required controls and allowed ingress for each network zone. Firewall configuration imports arrive in the first release; they are read-only, and ArcVara never changes a firewall rule."
       },
       {
         "name": "API & Integration",
@@ -173,7 +169,7 @@
       {
         "name": "IAM & PAM",
         "users": "Identity teams · Security · Compliance",
-        "description": "Privilege, MFA state, just-in-time access and last access, evaluated for identities across Active Directory, Azure Entra ID and Okta, in line with NCA ECC-2:2024 subdomain 2-2. AD and Entra exports are imported in the first release; Okta follows in V1."
+        "description": "Privilege, MFA state, just-in-time access and last access, evaluated for identities across Active Directory, Azure Entra ID and Okta, in line with NCA ECC-2:2024 subdomain 2-2. AD and Entra exports are imported in the first release; Okta follows in V1. All of these are read-only."
       },
       {
         "name": "Data Governance",
@@ -195,7 +191,7 @@
       {
         "name": "AI Layer",
         "status": "planned",
-        "description": "Today a console lists the engines' rule-based diagnoses. The conversational AI assistant is planned as an optional add-on that runs on-premises, on hardware the customer provides."
+        "description": "Today a console lists the engines' rule-based diagnoses. The conversational AI assistant is planned as an optional add-on that runs on-premises, on hardware the customer provides. It will explain and answer only, and take no action in any customer system."
       }
     ]
   },
@@ -211,11 +207,11 @@
       },
       {
         "title": "Rules before AI",
-        "description": "What ships first needs no accumulated data: rules flag gaps through the control catalogue and explain them. ArcVara makes no claims that need data it does not yet have. The conversational AI assistant is planned as an optional add-on."
+        "description": "What ships first needs no accumulated data: rules flag gaps through the control catalogue and explain them. ArcVara makes no claims that need data it does not yet have. The conversational AI assistant is planned as an optional add-on that explains and answers, and takes no action in a customer system."
       },
       {
         "title": "Import first, no agents",
-        "description": "The first release reads files your teams already export, so a bank can trial it without installing anything on its network. Discovery agents and connectors that read automatically are planned for V1. That is about how data gets in: the model covers data centres, cloud and SaaS from the start."
+        "description": "The first release reads files your teams already export, so a bank can trial it without installing anything on its network. Discovery agents and connectors that read automatically are planned for V1, and they will read only. That is about how data gets in: the model covers data centres, cloud and SaaS from the start."
       },
       {
         "title": "Works alongside your tools",
@@ -227,7 +223,7 @@
       },
       {
         "title": "Installed in your environment",
-        "description": "ArcVara is built to be installed in the client's environment (data centre or the client's own cloud tenancy, in an in-Kingdom region), or a mix of both. It uses no provider-specific managed service. Imports are read-only, with no write access to client systems."
+        "description": "ArcVara is built to be installed in the client's environment (data centre or the client's own cloud tenancy, in an in-Kingdom region), or a mix of both. It uses no provider-specific managed service. ArcVara is read-only: it reads and reports, and never changes, configures or writes to a client system."
       }
     ]
   },
@@ -326,7 +322,9 @@
     },
     "intake": {
       "label": "How data gets in",
-      "note": "File imports first, read-only. Connectors that read a source automatically are planned for V1. The status says when each import or connector arrives; it does not change what the model covers.",
+      "note": "File imports first, read-only. Connectors that read a source automatically are planned for V1, with read-only accounts and read-only scopes. The status says when each import or connector arrives; it does not change what the model covers.",
+      "readOnlyTitle": "Read-only by design",
+      "readOnly": "ArcVara reads and reports. It never changes, configures, starts, stops or writes to any customer system. Imports read files that the customer exports and uploads. Connectors, planned for V1, use read-only accounts and read-only scopes. The planned AI assistant explains and answers, and takes no action in a customer system. Where ArcVara suggests a fix, it is text for people to apply; ArcVara never runs a fix. The only thing it may send out is a notification.",
       "groups": [
         {
           "category": "Any location: CMDB and generic template",

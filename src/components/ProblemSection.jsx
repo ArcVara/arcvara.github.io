@@ -47,14 +47,10 @@ export default function ProblemSection() {
             {costs.map((c, i) => (
               <div key={i} className="text-center md:px-4">
                 <div className="text-3xl font-bold text-vara-teal mb-2">{c.metric}</div>
-                <p className="text-white/85 text-sm mb-1.5 leading-relaxed">{c.description}</p>
-                <p className="text-white/65 text-sm leading-relaxed">{c.sub}</p>
+                <p className="text-white/85 text-sm leading-relaxed">{c.description}</p>
               </div>
             ))}
           </div>
-          <p className="text-white/60 text-xs text-center mt-8 max-w-3xl mx-auto leading-relaxed rtl:text-sm">
-            {t('problem.costNote')}
-          </p>
         </div>
       </div>
     </section>

@@ -122,6 +122,11 @@ export default function IntegrationsSection() {
               <IntakeGroup key={group.category} group={group} when={when} />
             ))}
           </div>
+
+          <div className="mt-5 rounded-xl border border-vara-teal/30 bg-vara-teal/10 px-5 py-4">
+            <h4 className="text-sm font-bold text-vara-teal mb-1.5 rtl:text-base">{intake.readOnlyTitle}</h4>
+            <p className="card-text text-white/80!">{intake.readOnly}</p>
+          </div>
         </div>
 
         {/* More sources after V1: planned, R&D pipeline */}
