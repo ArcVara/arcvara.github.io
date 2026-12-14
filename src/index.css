@@ -13,7 +13,7 @@
   --color-vara-teal: #00C2CB;
   --color-vara-teal-light: #20D4DD;
 
-  --font-sans: 'Inter', 'Cairo', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Inter Variable', 'Cairo Variable', 'Helvetica Neue', Arial, sans-serif;
 }
 
 @layer base {
@@ -47,7 +47,7 @@
 
   /* Arabic: Cairo for all text, no letter spacing (it breaks joined letters), more line height */
   html[lang="ar"] body {
-    font-family: 'Cairo', 'Inter', 'Segoe UI', sans-serif;
+    font-family: 'Cairo Variable', 'Inter Variable', 'Segoe UI', sans-serif;
     line-height: 1.75;
   }
 
