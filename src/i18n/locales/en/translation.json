@@ -479,26 +479,28 @@
   "legal": {
     "backToSite": "Back to site",
     "legalLabel": "Legal",
-    "lastUpdated": "Last updated: June 2026",
+    "lastUpdated": "Last updated: 14 December 2026",
     "privacy": {
       "title": "Privacy Policy",
       "sections": [
         {
           "title": "1. Introduction",
           "paragraphs": [
-            "ArcVara (\"we\", \"our\", or \"us\") is committed to protecting the privacy of individuals who interact with our website and platform. This Privacy Policy explains what information we collect, how we use it, and your rights in relation to it.",
-            "This policy applies to the ArcVara public website (arcvara.io) and any communications you have with us. It does not cover data processed within the ArcVara enterprise platform on behalf of our customers — that is governed by separate Data Processing Agreements with each customer."
+            "ArcVara (\"we\", \"our\", or \"us\") is committed to protecting the privacy of individuals who visit our website or contact us. This Privacy Policy explains what information we collect, how we use it, and your rights in relation to it.",
+            "This policy applies to the ArcVara public website (arcvara.github.io) and any communications you have with us. ArcVara is at proof-of-concept stage and its product is not yet offered to customers. If it is offered, data processed in the product on behalf of a customer would be governed by a separate agreement with that customer, not by this policy."
           ]
         },
         {
           "title": "2. Information We Collect",
           "paragraphs": ["We collect the following categories of information:"],
           "list": [
-            "Contact information you provide voluntarily — name, business email address, company name, and role — when you register your interest or contact us.",
-            "Usage data collected automatically — pages visited, time on page, browser type, and general location (country/city level) — via standard web analytics.",
-            "Communications — emails, messages, or form submissions you send to us."
+            "Contact information you choose to send us (name, business email address, organisation name, and role) when you register your interest or contact us. The register form on this website sends nothing by itself: it prepares a message in your own email app, and we receive your details only if you send it.",
+            "Communications: emails and messages you send to us."
           ],
-          "paragraphsAfter": ["We do not collect sensitive personal data (e.g. financial details, health information, or national identification numbers) through this website."]
+          "paragraphsAfter": [
+            "This website uses no analytics and does not track visitors. We do not collect usage data such as pages visited, time on page, browser type or location.",
+            "We do not collect sensitive personal data (e.g. financial details, health information, or national identification numbers) through this website."
+          ]
         },
         {
           "title": "3. How We Use Your Information",
@@ -506,7 +508,6 @@
           "list": [
             "Respond to your enquiries and register your interest in the ArcVara platform.",
             "Send you relevant updates about the platform, where you have consented to receive them.",
-            "Understand how visitors use our website so we can improve it.",
             "Comply with our legal obligations."
           ],
           "paragraphsAfter": ["We will not sell, rent, or share your personal information with third parties for their own marketing purposes."]
@@ -515,25 +516,25 @@
           "title": "4. Legal Basis for Processing",
           "paragraphs": ["We process your personal information on the following legal bases:"],
           "list": [
-            "Consent — where you have actively submitted a form or opted in to communications.",
-            "Legitimate interests — for website analytics and improving our services, where this does not override your rights.",
-            "Legal obligation — where we are required to process information by applicable law."
+            "Consent: where you have sent us your details or opted in to communications.",
+            "Legitimate interests: for improving our services, where this does not override your rights.",
+            "Legal obligation: where we are required to process information by applicable law."
           ]
         },
         {
           "title": "5. Data Retention",
-          "paragraphs": ["We retain personal information only for as long as necessary for the purposes set out in this policy, or as required by applicable law. Contact information submitted through interest registration forms is retained for up to 24 months, after which it is deleted or anonymised unless an active relationship exists."]
+          "paragraphs": ["We retain personal information only for as long as necessary for the purposes set out in this policy, or as required by applicable law. Contact information you send us to register your interest is retained for up to 24 months, after which it is deleted or anonymised unless an active relationship exists."]
         },
         {
           "title": "6. Data Sharing",
           "paragraphs": [
-            "We may share your information with trusted service providers who assist us in operating our website and communicating with you (e.g. email delivery providers, analytics platforms). These providers are contractually bound to handle your data securely and only for the purposes we specify.",
-            "We do not transfer personal data outside the country of collection except where appropriate safeguards are in place in accordance with applicable data protection law."
+            "We may share your information with trusted service providers who assist us in operating our website and communicating with you (e.g. email delivery providers). These providers are contractually bound to handle your data securely and only for the purposes we specify.",
+            "We do not transfer personal data outside the country of collection except where appropriate safeguards are in place in accordance with the Kingdom of Saudi Arabia's Personal Data Protection Law (PDPL) and other applicable law."
           ]
         },
         {
           "title": "7. Cookies",
-          "paragraphs": ["Our website uses cookies and similar technologies to support basic functionality and to understand how visitors interact with our content. Analytics cookies are only set with your consent. You may withdraw consent or manage cookie preferences at any time through your browser settings."]
+          "paragraphs": ["This website sets no cookies and uses no analytics or tracking technologies. It keeps one item in your browser's local storage: your language choice (English or Arabic), so that the site opens in the same language on your next visit. That item stays in your browser and is not sent to us. You can clear it at any time through your browser settings."]
         },
         {
           "title": "8. Security",
@@ -541,7 +542,7 @@
         },
         {
           "title": "9. Your Rights",
-          "paragraphs": ["Depending on your jurisdiction, you may have the right to access, correct, delete, or restrict processing of your personal information. Please see our Data Rights page for full details and how to exercise these rights."]
+          "paragraphs": ["Under the Kingdom of Saudi Arabia's Personal Data Protection Law (PDPL) and other applicable law, you may have the right to access, correct, delete, or restrict processing of your personal information. Please see our Data Rights page for full details and how to exercise these rights. The Saudi Data and AI Authority (SDAIA) is the supervisory authority for the PDPL."]
         },
         {
           "title": "10. Contact",
@@ -555,8 +556,8 @@
         {
           "title": "1. Acceptance of Terms",
           "paragraphs": [
-            "By accessing or using the ArcVara website (arcvara.io), you agree to be bound by these Terms and Conditions. If you do not agree to these terms, please do not use the website.",
-            "These terms apply to the public website only. Use of the ArcVara enterprise platform is governed by a separate Master Subscription Agreement entered into with ArcVara directly."
+            "By accessing or using the ArcVara website (arcvara.github.io), you agree to be bound by these Terms and Conditions. If you do not agree to these terms, please do not use the website.",
+            "These terms apply to the public website only. The ArcVara product is at proof-of-concept stage and is not yet offered to customers. If it is offered, its use would be governed by a separate agreement with ArcVara."
           ]
         },
         {
@@ -573,7 +574,7 @@
         {
           "title": "3. Intellectual Property",
           "paragraphs": [
-            "All content on this website — including text, graphics, logos, icons, and software — is the property of ArcVara or its licensors and is protected by applicable intellectual property laws.",
+            "All content on this website, including text, graphics, logos, icons, and software, is the property of ArcVara or its licensors and is protected by applicable intellectual property laws.",
             "The ArcVara name, logo, and product names are trademarks of ArcVara. Nothing on this website grants any licence or right to use these marks without our prior written consent."
           ]
         },
@@ -581,7 +582,7 @@
           "title": "4. Disclaimers",
           "paragraphs": [
             "This website and its content are provided \"as is\" without warranty of any kind, express or implied. ArcVara makes no representations or warranties regarding the accuracy, completeness, or suitability of any information on this website.",
-            "Content on this website — including product descriptions, roadmaps, and financial information — is subject to change without notice and should not be relied upon as a substitute for professional advice."
+            "Content on this website, including product descriptions, roadmaps, and financial information, is subject to change without notice and should not be relied upon as a substitute for professional advice."
           ]
         },
         {
@@ -618,7 +619,7 @@
       "sections": [
         {
           "title": "1. Your Rights Over Your Data",
-          "paragraphs": ["ArcVara respects your right to control your personal information. Depending on the laws applicable in your jurisdiction — including the Kingdom of Saudi Arabia's Personal Data Protection Law (PDPL), the EU General Data Protection Regulation (GDPR), and other applicable regulations — you may have the following rights:"]
+          "paragraphs": ["ArcVara respects your right to control your personal information. Depending on the laws applicable in your jurisdiction, including the Kingdom of Saudi Arabia's Personal Data Protection Law (PDPL) and other applicable law, you may have the following rights:"]
         },
         {
           "title": "2. Right of Access",
@@ -644,7 +645,7 @@
         },
         {
           "title": "5. Right to Restriction of Processing",
-          "paragraphs": ["You have the right to request that we restrict how we process your personal information in certain circumstances — for example, while we verify the accuracy of data you have contested, or while we assess an objection you have raised."]
+          "paragraphs": ["You have the right to request that we restrict how we process your personal information in certain circumstances, for example while we verify the accuracy of data you have contested, or while we assess an objection you have raised."]
         },
         {
           "title": "6. Right to Data Portability",
@@ -654,14 +655,14 @@
           "title": "7. Right to Object",
           "paragraphs": [
             "You have the right to object to the processing of your personal information where we rely on legitimate interests as the legal basis for processing. We will cease processing unless we can demonstrate compelling legitimate grounds that override your interests, or where processing is necessary for legal claims.",
-            "You may also object to processing for direct marketing purposes at any time — we will stop immediately on receipt of such a request."
+            "You may also object to processing for direct marketing purposes at any time. We will stop immediately on receipt of such a request."
           ]
         },
         {
           "title": "8. Rights Relating to the ArcVara Platform",
           "paragraphs": [
-            "If you are an individual whose data is processed within the ArcVara enterprise platform (as an employee or user of an ArcVara customer organisation), your data rights requests should be directed to the organisation that deployed the platform — they are the data controller for that processing.",
-            "ArcVara acts as a data processor in these contexts and will assist the relevant customer organisation in honouring your rights upon their instruction."
+            "ArcVara is at proof-of-concept stage and does not yet process personal data on behalf of customers. If a customer organisation deploys the ArcVara platform, that organisation would be the data controller for the personal data it processes with it, and data rights requests from its employees or users should be directed to that organisation.",
+            "Where ArcVara processes such data on a customer's behalf, it would act as a data processor and would assist the customer organisation in honouring your rights upon its instruction."
           ]
         },
         {
@@ -677,7 +678,7 @@
           "title": "10. Complaints",
           "paragraphs": [
             "If you are not satisfied with how we have handled your personal data or responded to a rights request, you have the right to lodge a complaint with the relevant data protection authority in your jurisdiction.",
-            "For individuals in Saudi Arabia: the Saudi Data and AI Authority (SDAIA) is the supervisory authority for the Personal Data Protection Law. For individuals in the EU/EEA: your national data protection authority (DPA) has supervisory jurisdiction.",
+            "For individuals in Saudi Arabia: the Saudi Data and AI Authority (SDAIA) is the supervisory authority for the Personal Data Protection Law.",
             "We would encourage you to contact us first so we have the opportunity to address your concern directly."
           ]
         }
