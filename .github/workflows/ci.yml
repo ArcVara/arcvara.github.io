@@ -67,10 +67,12 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ > /dev/null && exit 0; sleep 1; done
           cat preview.log; exit 1
 
+      # The browser comes from the Playwright image of the same version as the package,
+      # so the check does not depend on the runner's operating system.
       - name: Accessibility (axe-core, English and Arabic)
         run: |
-          npx playwright install --with-deps chromium
-          node scripts/a11y-check.mjs http://127.0.0.1:4173
+          docker run --rm --network host -v "$PWD:/work" -w /work mcr.microsoft.com/playwright:v1.57.0-noble \
+            node scripts/a11y-check.mjs http://127.0.0.1:4173
 
       - name: Web scan (OWASP ZAP baseline)
         run: |
