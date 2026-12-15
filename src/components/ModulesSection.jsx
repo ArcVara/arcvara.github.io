@@ -86,7 +86,7 @@ export default function ModulesSection() {
               key={mod.index}
               className="card-dark relative w-full md:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)]"
             >
-              <div className="absolute top-5 end-5 text-xs font-semibold tabular-nums text-white/45">{num(mod.index)}</div>
+              <div className="absolute top-5 end-5 text-xs font-semibold tabular-nums text-white/60">{num(mod.index)}</div>
               <div className="w-10 h-10 rounded-lg flex items-center justify-center mb-4 bg-arc-blue/15 border border-arc-blue/30 text-arc-blue-pale">
                 {getIcon(moduleIcons[mod.index])}
               </div>
