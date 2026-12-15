@@ -1,0 +1,10 @@
+# ZAP baseline rules for the static site as served by `vite preview`.
+# The rules below are response headers that only the web host can send; the
+# static files cannot set them. Every other warning fails the check.
+10020	IGNORE	(Anti-clickjacking header: sent by the host)
+10021	IGNORE	(X-Content-Type-Options: sent by the host)
+10038	IGNORE	(Content-Security-Policy header: sent by the host)
+10049	IGNORE	(Cache headers: sent by the host)
+10063	IGNORE	(Permissions-Policy: sent by the host)
+10109	IGNORE	(Informational: the site is a single-page application)
+90004	IGNORE	(Cross-origin isolation headers: sent by the host)

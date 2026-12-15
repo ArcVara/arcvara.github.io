@@ -1,0 +1,87 @@
+name: CI
+
+# Runs on every pull request and on every branch except the published ones.
+# It never deploys: publishing is the separate "Deploy to GitHub Pages" workflow.
+on:
+  pull_request:
+  push:
+    branches-ignore: [main, gh-pages]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Unused files, dependencies and public assets
+        run: npm run check:unused
+
+      - name: Build
+        run: npm run build
+
+      - name: Dependency advisories
+        run: npm audit --audit-level=moderate
+
+      - name: Secrets (gitleaks, full history of this branch)
+        run: >
+          docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.30.1
+          git /repo --no-banner --redact
+
+      - name: Vulnerabilities and misconfiguration (trivy)
+        run: >
+          docker run --rm -v "$PWD:/repo:ro" aquasec/trivy:0.76.0
+          fs /repo --scanners vuln,secret,misconfig --severity HIGH,CRITICAL
+          --skip-dirs node_modules --exit-code 1 --quiet
+
+      - name: Static analysis (semgrep)
+        run: >
+          docker run --rm -v "$PWD:/src:ro" semgrep/semgrep:1.188.0
+          semgrep scan --config p/default --config p/react --config p/secrets
+          --metrics=off --exclude node_modules --exclude dist --error --quiet /src
+
+      - name: Serve the built site
+        run: |
+          npx vite preview --host 127.0.0.1 --port 4173 > preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ > /dev/null && exit 0; sleep 1; done
+          cat preview.log; exit 1
+
+      - name: Accessibility (axe-core, English and Arabic)
+        run: |
+          npx playwright install --with-deps chromium
+          node scripts/a11y-check.mjs http://127.0.0.1:4173
+
+      - name: Web scan (OWASP ZAP baseline)
+        run: |
+          mkdir -p zap-out && chmod 777 zap-out && cp .zap/rules.tsv zap-out/
+          docker run --rm --network host -v "$PWD/zap-out:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:2.17.1 \
+            zap-baseline.py -t http://127.0.0.1:4173/ -j -m 2 -c rules.tsv -r zap-report.html
+
+      - name: Keep the ZAP report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: zap-report
+          path: zap-out/zap-report.html
+          if-no-files-found: ignore
