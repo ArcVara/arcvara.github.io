@@ -1,34 +1,27 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0D1F3C;
+  --color-navy-mid: #0f2748;
+  --color-navy-dark: #081629;
+  --color-navy-card: #0e2240;
+
+  --color-arc-blue: #1A7FAD;
+  --color-arc-blue-light: #2191C3;
+  --color-arc-blue-pale: #8FC7E3;
+
+  --color-vara-teal: #00C2CB;
+  --color-vara-teal-light: #20D4DD;
+
+  --font-sans: 'Inter Variable', 'Cairo Variable', 'Helvetica Neue', Arial, sans-serif;
+}
 
 @layer base {
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
     scrollbar-width: thin;
     scrollbar-color: #1A7FAD #0D1F3C;
-  }
-
-  html[lang="ar"] {
-    font-family: 'Cairo', 'Segoe UI', sans-serif;
-    letter-spacing: 0;
-  }
-
-  html[lang="ar"] h1,
-  html[lang="ar"] h2,
-  html[lang="ar"] h3,
-  html[lang="ar"] h4,
-  html[lang="ar"] button,
-  html[lang="ar"] input,
-  html[lang="ar"] select,
-  html[lang="ar"] label {
-    font-family: 'Cairo', sans-serif;
   }
 
   html::-webkit-scrollbar {
@@ -47,18 +40,42 @@
   body {
     background-color: #0D1F3C;
     color: #FFFFFF;
-    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+  }
+
+  /* Arabic: Cairo for all text, no letter spacing (it breaks joined letters), more line height */
+  html[lang="ar"] body {
+    font-family: 'Cairo Variable', 'Inter Variable', 'Segoe UI', sans-serif;
+    line-height: 1.75;
+  }
+
+  html[lang="ar"] * {
+    letter-spacing: 0 !important;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Visible keyboard focus on every interactive element */
+  :focus-visible {
+    outline: 2px solid #00C2CB;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: rgba(0, 194, 203, 0.35);
+    color: #FFFFFF;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center gap-2 bg-vara-teal text-navy font-semibold px-6 py-3 rounded-lg
-           transition-all duration-200 hover:bg-vara-teal-light hover:shadow-lg
-           focus:outline-none focus:ring-2 focus:ring-vara-teal focus:ring-offset-2 focus:ring-offset-navy;
+    @apply inline-flex items-center justify-center gap-2 bg-vara-teal text-navy font-semibold px-6 py-3 rounded-lg
+           transition-all duration-200 hover:bg-vara-teal-light;
     box-shadow: 0 0 20px rgba(0, 194, 203, 0.25);
   }
 
@@ -68,57 +85,104 @@
   }
 
   .btn-secondary {
-    @apply inline-flex items-center gap-2 border border-arc-blue text-arc-blue font-semibold px-6 py-3 rounded-lg
-           transition-all duration-200 hover:border-vara-teal hover:text-vara-teal
-           focus:outline-none focus:ring-2 focus:ring-arc-blue focus:ring-offset-2 focus:ring-offset-navy;
+    @apply inline-flex items-center justify-center gap-2 border border-arc-blue-light/70 text-white font-semibold px-6 py-3 rounded-lg
+           transition-all duration-200 hover:border-vara-teal hover:text-vara-teal;
   }
 
   .section-label {
-    @apply text-vara-teal text-xs font-semibold uppercase tracking-widest mb-3;
+    @apply text-vara-teal text-xs font-semibold uppercase tracking-[0.2em] mb-4;
+  }
+
+  html[lang="ar"] .section-label {
+    @apply text-sm;
   }
 
   .section-title {
-    @apply text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight;
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight md:leading-10 lg:leading-none tracking-tight;
+    text-wrap: balance;
   }
 
   .section-subtitle {
-    @apply text-lg text-blue-200/70 leading-relaxed;
+    @apply text-base md:text-lg text-white/70 leading-relaxed md:leading-7;
+    text-wrap: pretty;
   }
 
   .card-dark {
-    @apply bg-navy-card border border-arc-blue/10 rounded-xl p-6
-           transition-all duration-300 hover:border-arc-blue/30 hover:shadow-lg;
+    @apply bg-navy-card border border-arc-blue/15 rounded-xl p-6
+           transition-all duration-300 hover:border-arc-blue/40;
   }
 
   .card-dark:hover {
-    box-shadow: 0 4px 40px rgba(26, 127, 173, 0.1);
+    box-shadow: 0 4px 40px rgba(26, 127, 173, 0.12);
   }
 
-  .gradient-teal {
-    background: linear-gradient(135deg, #00C2CB 0%, #1A7FAD 100%);
+  .card-title {
+    @apply font-semibold text-white leading-snug;
+  }
+
+  .card-text {
+    @apply text-white/70 text-sm leading-relaxed;
+  }
+
+  html[lang="ar"] .card-text {
+    @apply text-[0.95rem] leading-loose;
+  }
+
+  .icon-tile {
+    @apply shrink-0 w-12 h-12 rounded-xl bg-vara-teal/10 border border-vara-teal/25
+           flex items-center justify-center text-vara-teal;
+  }
+
+  .status-tag {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5
+           text-[11px] font-semibold uppercase tracking-wider;
+  }
+
+  html[lang="ar"] .status-tag {
+    @apply text-xs py-1;
+  }
+
+  .status-tag::before {
+    content: '';
+    @apply w-1.5 h-1.5 rounded-full bg-current;
+  }
+
+  .status-poc {
+    @apply border-vara-teal/45 bg-vara-teal/10 text-vara-teal;
+  }
+
+  .status-first {
+    @apply border-arc-blue-light/70 bg-arc-blue/20 text-arc-blue-pale;
+  }
+
+  .status-planned {
+    @apply border-dashed border-white/35 bg-white/[0.04] text-white/75;
   }
 
   .text-gradient {
-    background: linear-gradient(90deg, #00C2CB, #1A7FAD);
+    background: linear-gradient(90deg, #00C2CB, #2191C3);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
-}
 
-@layer utilities {
-  .bg-grid {
-    background-image: linear-gradient(rgba(26,127,173,0.05) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(26,127,173,0.05) 1px, transparent 1px);
-    background-size: 60px 60px;
+  html[dir="rtl"] .text-gradient {
+    background: linear-gradient(270deg, #00C2CB, #2191C3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    padding-bottom: 0.12em;
   }
 
-  .glow-teal {
-    box-shadow: 0 0 20px rgba(0, 194, 203, 0.3), 0 0 60px rgba(0, 194, 203, 0.1);
+  .skip-link {
+    @apply absolute start-4 top-2 z-[200] -translate-y-20 rounded-lg bg-vara-teal px-4 py-2 text-sm font-semibold text-navy
+           transition-transform focus:translate-y-0;
   }
 
-  .glow-blue {
-    box-shadow: 0 0 20px rgba(26, 127, 173, 0.3), 0 0 60px rgba(26, 127, 173, 0.1);
+  /* Latin fragments (email, phone, clause numbers) keep their order inside Arabic text */
+  .ltr-inline {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
   }
 
   .animate-on-scroll {
@@ -136,10 +200,15 @@
   }
 }
 
-/* Graph node pulse animation */
+@utility bg-grid {
+  background-image: linear-gradient(rgba(26,127,173,0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(26,127,173,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
 @keyframes nodePulse {
-  0%, 100% { opacity: 0.6; r: 4; }
-  50% { opacity: 1; r: 6; }
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
 }
 
 @keyframes edgeDash {
@@ -147,27 +216,36 @@
   to { stroke-dashoffset: 0; }
 }
 
-@keyframes floatNode {
-  0%, 100% { transform: translate(0, 0); }
-  25% { transform: translate(3px, -5px); }
-  50% { transform: translate(-2px, -8px); }
-  75% { transform: translate(-4px, -3px); }
-}
-
-@keyframes scanline {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100vh); }
-}
-
 @keyframes forceVisible {
   to { opacity: 1; transform: translateY(0); }
 }
 
-.graph-node {
-  animation: nodePulse 3s ease-in-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-.graph-edge {
-  stroke-dasharray: 8 4;
-  animation: edgeDash 3s linear infinite;
+/* Arabic headings need more line height than the heading utilities give.
+   These rules sit outside the layers so that they win over the utilities. */
+html[lang="ar"] h1,
+html[lang="ar"] h2 {
+  line-height: 1.4;
+}
+
+html[lang="ar"] h3 {
+  line-height: 1.55;
 }
