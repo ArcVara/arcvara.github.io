@@ -40,7 +40,6 @@
     "titleGrad": "by hand,",
     "title2": "after the fact",
     "subtitle": "Regulated banks must show regulators, for every control, that it is met and where. Today that evidence is assembled by hand from many sources, and each tool sees only part of the picture.",
-    "costLabel": "What it costs a regulated institution",
     "items": [
       {
         "tool": "Enterprise architecture tools",
@@ -71,20 +70,6 @@
         "tool": "Spreadsheets and shared folders",
         "examples": "Exports, screenshots, questionnaires",
         "gap": "Teams rebuild control evidence for every audit from documents, exports and screenshots."
-      }
-    ],
-    "costs": [
-      {
-        "metric": "Senior architect time",
-        "description": "goes into each SAMA or NCA compliance audit cycle, to assemble the evidence by hand"
-      },
-      {
-        "metric": "Senior engineer time",
-        "description": "goes into tracing each failure that crosses several systems"
-      },
-      {
-        "metric": "Out of date on arrival",
-        "description": "evidence assembled by hand describes the estate as it was, so each audit starts by rebuilding it"
       }
     ]
   },
@@ -479,7 +464,7 @@
   "legal": {
     "backToSite": "Back to site",
     "legalLabel": "Legal",
-    "lastUpdated": "Last updated: 14 December 2026",
+    "lastUpdated": "Last updated: 16 December 2026",
     "privacy": {
       "title": "Privacy Policy",
       "sections": [
@@ -499,6 +484,7 @@
           ],
           "paragraphsAfter": [
             "This website uses no analytics and does not track visitors. We do not collect usage data such as pages visited, time on page, browser type or location.",
+            "The company that hosts this website receives each visitor's IP address when a page is requested, as any web host does. ArcVara itself does not collect or store it.",
             "We do not collect sensitive personal data (e.g. financial details, health information, or national identification numbers) through this website."
           ]
         },
@@ -542,7 +528,7 @@
         },
         {
           "title": "9. Your Rights",
-          "paragraphs": ["Under the Kingdom of Saudi Arabia's Personal Data Protection Law (PDPL) and other applicable law, you may have the right to access, correct, delete, or restrict processing of your personal information. Please see our Data Rights page for full details and how to exercise these rights. The Saudi Data and AI Authority (SDAIA) is the supervisory authority for the PDPL."]
+          "paragraphs": ["Under the Kingdom of Saudi Arabia's Personal Data Protection Law (PDPL) and other applicable law, you may have the right to be informed about the collection of your personal information, the right of access to it, the right to request its correction and the right to request its destruction. Please see our Data Rights page for full details and how to exercise these rights. The Saudi Data and AI Authority (SDAIA) is the supervisory authority for the PDPL."]
         },
         {
           "title": "10. Contact",
@@ -582,7 +568,7 @@
           "title": "4. Disclaimers",
           "paragraphs": [
             "This website and its content are provided \"as is\" without warranty of any kind, express or implied. ArcVara makes no representations or warranties regarding the accuracy, completeness, or suitability of any information on this website.",
-            "Content on this website, including product descriptions, roadmaps, and financial information, is subject to change without notice and should not be relied upon as a substitute for professional advice."
+            "Content on this website, including product descriptions and roadmaps, is subject to change without notice and should not be relied upon as a substitute for professional advice."
           ]
         },
         {
@@ -622,19 +608,23 @@
           "paragraphs": ["ArcVara respects your right to control your personal information. Depending on the laws applicable in your jurisdiction, including the Kingdom of Saudi Arabia's Personal Data Protection Law (PDPL) and other applicable law, you may have the following rights:"]
         },
         {
-          "title": "2. Right of Access",
+          "title": "2. Right to Be Informed",
+          "paragraphs": ["You have the right to be informed of the legal basis for collecting your personal information and of the purpose of collecting it. Our Privacy Policy sets out both."]
+        },
+        {
+          "title": "3. Right of Access",
           "paragraphs": [
             "You have the right to request a copy of the personal information ArcVara holds about you, along with information about how it is used, where it came from, and with whom it has been shared.",
             "We will respond to access requests within 30 days of receipt. In complex or high-volume cases, we may extend this period by a further 30 days and will notify you accordingly."
           ]
         },
         {
-          "title": "3. Right to Correction",
+          "title": "4. Right to Request Correction",
           "paragraphs": ["If the personal information we hold about you is inaccurate or incomplete, you have the right to request that we correct or complete it. We will act on verified correction requests promptly."]
         },
         {
-          "title": "4. Right to Deletion ('Right to Be Forgotten')",
-          "paragraphs": ["You may request that we delete your personal information. We will honour this request where:"],
+          "title": "5. Right to Request Destruction",
+          "paragraphs": ["You may request that we destroy your personal information. We will honour this request where:"],
           "list": [
             "The information is no longer necessary for the purpose for which it was collected.",
             "You withdraw consent on which processing is based (where applicable).",
@@ -644,29 +634,14 @@
           "paragraphsAfter": ["We may retain certain information where required by law or for the establishment, exercise, or defence of legal claims."]
         },
         {
-          "title": "5. Right to Restriction of Processing",
-          "paragraphs": ["You have the right to request that we restrict how we process your personal information in certain circumstances, for example while we verify the accuracy of data you have contested, or while we assess an objection you have raised."]
-        },
-        {
-          "title": "6. Right to Data Portability",
-          "paragraphs": ["Where we process your personal information by automated means on the basis of consent or a contract, you have the right to receive that information in a structured, commonly used, and machine-readable format, and to request that we transmit it to another organisation where technically feasible."]
-        },
-        {
-          "title": "7. Right to Object",
-          "paragraphs": [
-            "You have the right to object to the processing of your personal information where we rely on legitimate interests as the legal basis for processing. We will cease processing unless we can demonstrate compelling legitimate grounds that override your interests, or where processing is necessary for legal claims.",
-            "You may also object to processing for direct marketing purposes at any time. We will stop immediately on receipt of such a request."
-          ]
-        },
-        {
-          "title": "8. Rights Relating to the ArcVara Platform",
+          "title": "6. Rights Relating to the ArcVara Platform",
           "paragraphs": [
             "ArcVara is at proof-of-concept stage and does not yet process personal data on behalf of customers. If a customer organisation deploys the ArcVara platform, that organisation would be the data controller for the personal data it processes with it, and data rights requests from its employees or users should be directed to that organisation.",
             "Where ArcVara processes such data on a customer's behalf, it would act as a data processor and would assist the customer organisation in honouring your rights upon its instruction."
           ]
         },
         {
-          "title": "9. How to Exercise Your Rights",
+          "title": "7. How to Exercise Your Rights",
           "paragraphs": ["To exercise any of the rights described above, please submit your request in writing to:"],
           "requestBox": {
             "title": "Data Rights Requests",
@@ -675,7 +650,7 @@
           "paragraphsAfter": ["We may need to verify your identity before processing your request. We will not charge a fee for reasonable requests, though we reserve the right to charge for manifestly unfounded or excessive requests."]
         },
         {
-          "title": "10. Complaints",
+          "title": "8. Complaints",
           "paragraphs": [
             "If you are not satisfied with how we have handled your personal data or responded to a rights request, you have the right to lodge a complaint with the relevant data protection authority in your jurisdiction.",
             "For individuals in Saudi Arabia: the Saudi Data and AI Authority (SDAIA) is the supervisory authority for the Personal Data Protection Law.",

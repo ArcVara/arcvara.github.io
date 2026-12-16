@@ -9,7 +9,6 @@ export default function ProblemSection() {
   const { ref, visible } = useScrollReveal()
   const { t } = useTranslation()
   const problems = t('problem.items', { returnObjects: true })
-  const costs = t('problem.costs', { returnObjects: true })
 
   return (
     <section id="problem" className="py-20 md:py-28 bg-navy-dark relative overflow-hidden">
@@ -24,7 +23,7 @@ export default function ProblemSection() {
           subtitle={t('problem.subtitle')}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {problems.map((p, i) => (
             <div key={i} className="card-dark">
               <div className="flex items-start gap-4">
@@ -39,18 +38,6 @@ export default function ProblemSection() {
               </div>
             </div>
           ))}
-        </div>
-
-        <div className="border border-arc-blue/20 rounded-2xl p-7 md:p-9 bg-navy-card/60 backdrop-blur-xs">
-          <div className="section-label text-center mb-8!">{t('problem.costLabel')}</div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 md:divide-x divide-arc-blue/15">
-            {costs.map((c, i) => (
-              <div key={i} className="text-center md:px-4">
-                <div className="text-3xl font-bold text-vara-teal mb-2">{c.metric}</div>
-                <p className="text-white/85 text-sm leading-relaxed">{c.description}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>
