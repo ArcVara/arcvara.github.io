@@ -24,6 +24,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Unused files, dependencies and public assets
+        run: npm run check:unused
+
       - name: Build
         run: npm run build
 
