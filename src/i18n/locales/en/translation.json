@@ -107,7 +107,7 @@
       {
         "title": "Installed in your environment",
         "status": "planned",
-        "description": "ArcVara is built to be installed on-premises, in the client's environment: the client's data centre, the client's own cloud tenancy (OCI, GCP, AWS, Azure or a Saudi cloud provider, in an in-Kingdom region), or a mix of both. It uses no provider-specific managed service, so the same build runs in any of them. ArcVara is read-only: it reads and reports, and never changes, configures or writes to a client system. The only thing it may send out is a notification. Architecture metadata stays within the client's boundary. A hosted option is under evaluation. This is planned packaging: the proof of concept today runs on modelled data only."
+        "description": "ArcVara is built to be installed on-premises, in the client's environment: the client's data centre, the client's own cloud tenancy (OCI, GCP, AWS, Azure or a Saudi cloud provider, in an in-Kingdom region), or a mix of both. It uses no provider-specific managed service, so the same build runs in any of them. ArcVara is read-only: it reads and reports, and never changes, configures or writes to a client system. The only thing it may send out is a notification. Architecture metadata stays within the client's boundary. This is planned packaging: the proof of concept today runs on modelled data only."
       }
     ]
   },
@@ -196,7 +196,7 @@
       },
       {
         "title": "Import first, no agents",
-        "description": "The first release reads files your teams already export, so a bank can trial it without installing anything on its network. Discovery agents and connectors that read automatically are planned for V1, and they will read only. That is about how data gets in: the model covers data centres, cloud and SaaS from the start."
+        "description": "The first release reads files your teams already export, so a bank can trial it without installing agents on its network. Discovery agents and connectors that read automatically are planned for V1, and they will read only. That is about how data gets in: the model covers data centres, cloud and SaaS from the start."
       },
       {
         "title": "Works alongside your tools",
