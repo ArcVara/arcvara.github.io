@@ -1,7 +1,53 @@
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
+const SITE = 'https://arcvara.github.io'
+const LANGS = ['en', 'ar']
+const PAGES = ['', 'privacy-policy', 'terms', 'data-rights']
+
+// Writes a copy of index.html for every address, in its language, so that a shared link
+// is answered as a real page instead of going through 404.html. Also writes the sitemap and robots.txt.
+const address = (lang, path) => `${SITE}/${lang}/${path ? `${path}/` : ''}`
+
+function pagePerAddress() {
+  let outDir
+  return {
+    name: 'page-per-address',
+    apply: 'build',
+    configResolved(config) { outDir = config.build.outDir },
+    writeBundle() {
+      const html = readFileSync(join(outDir, 'index.html'), 'utf8')
+      for (const lang of LANGS) {
+        const { meta } = JSON.parse(readFileSync(`src/i18n/locales/${lang}/translation.json`, 'utf8'))
+        const page = html
+          .replace('<html lang="en">', `<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">`)
+          .replace(/<title>[^<]*<\/title>/, () => `<title>${meta.title}</title>`)
+          .replace(/(<meta name="description" content=")[^"]*/, (_, start) => start + meta.description)
+          .replace(/(<meta property="og:title" content=")[^"]*/, (_, start) => start + meta.title)
+          .replace(/(<meta property="og:description" content=")[^"]*/, (_, start) => start + meta.description)
+        for (const path of PAGES) {
+          const dir = join(outDir, lang, path)
+          mkdirSync(dir, { recursive: true })
+          const links = [
+            `<link rel="canonical" href="${address(lang, path)}" />`,
+            ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${address(l, path)}" />`),
+          ]
+          writeFileSync(join(dir, 'index.html'), page.replace('</head>', () => `  ${links.join('\n    ')}\n  </head>`))
+        }
+      }
+      const urls = LANGS.flatMap((lang) => PAGES.map((path) => `  <url><loc>${address(lang, path)}</loc></url>`))
+      writeFileSync(
+        join(outDir, 'sitemap.xml'),
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,
+      )
+      writeFileSync(join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`)
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), pagePerAddress()],
 })

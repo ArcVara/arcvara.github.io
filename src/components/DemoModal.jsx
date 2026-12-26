@@ -6,15 +6,20 @@ const inputClass =
   'w-full bg-navy border border-arc-blue/40 rounded-lg px-4 py-2.5 text-sm text-white placeholder:text-white/45 focus:outline-hidden focus:border-vara-teal focus:ring-1 focus:ring-vara-teal transition-colors'
 const labelClass = 'block text-xs rtl:text-sm text-white/75 mb-1.5'
 
-export default function DemoModal({ open, onClose }) {
+// Position of the investor entry in the list of roles, the same in both languages.
+const INVESTOR = 5
+
+export default function DemoModal({ open, visitor, onClose }) {
   const { t } = useTranslation()
   const [form, setForm] = useState({ name: '', email: '', company: '', role: '' })
   const [submitted, setSubmitted] = useState(false)
   const firstFieldRef = useRef(null)
   const roles = t('demo.roles', { returnObjects: true })
+  const investorRole = roles[INVESTOR]
 
   useEffect(() => {
     if (open) {
+      setForm((prev) => ({ ...prev, role: visitor === 'investor' ? investorRole : '' }))
       document.body.style.overflow = 'hidden'
       const focusTimer = setTimeout(() => firstFieldRef.current?.focus(), 150)
       const onKey = (e) => { if (e.key === 'Escape') onClose() }
@@ -28,7 +33,7 @@ export default function DemoModal({ open, onClose }) {
     document.body.style.overflow = ''
     const resetTimer = setTimeout(() => setSubmitted(false), 300)
     return () => clearTimeout(resetTimer)
-  }, [open, onClose])
+  }, [open, visitor, investorRole, onClose])
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))

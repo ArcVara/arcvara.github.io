@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useLocation } from 'react-router'
 
-export default function Navbar({ onDemoClick }) {
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const { t, i18n } = useTranslation()
@@ -17,9 +17,9 @@ export default function Navbar({ onDemoClick }) {
   }, [])
 
   const navLinks = [
-    { label: t('navbar.platform'), href: '#solution' },
-    { label: t('navbar.modules'), href: '#modules' },
-    { label: t('navbar.compliance'), href: '#compliance' },
+    { label: t('navbar.example'), href: '#example' },
+    { label: t('navbar.product'), href: '#product' },
+    { label: t('navbar.status'), href: '#status' },
     { label: t('navbar.team'), href: '#team' },
   ]
 
@@ -42,9 +42,9 @@ export default function Navbar({ onDemoClick }) {
           : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <nav className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-16" aria-label={t('navbar.platform')}>
+      <nav className="wrap flex items-center justify-between h-16" aria-label={t('navbar.navLabel')}>
         {/* Logo */}
-        <a href="#hero" className="flex items-center gap-3 rounded-md" aria-label={t('navbar.homeLabel')}>
+        <a href="#top" className="flex items-center gap-3 rounded-md" aria-label={t('navbar.homeLabel')}>
           <img
             src={`${import.meta.env.BASE_URL}arcvara_compact_transparent_white.svg`}
             alt="ArcVara"
@@ -72,9 +72,7 @@ export default function Navbar({ onDemoClick }) {
           <button onClick={toggleLang} className={langButtonClass} lang={nextLang}>
             {t('navbar.switchLang')}
           </button>
-          <button onClick={onDemoClick} className="btn-primary text-sm py-2 px-5">
-            {t('navbar.registerInterest')}
-          </button>
+          <a href="#contact" className="btn-primary text-sm py-2 px-5">{t('navbar.contact')}</a>
         </div>
 
         {/* Mobile hamburger */}
@@ -116,12 +114,9 @@ export default function Navbar({ onDemoClick }) {
               >
                 {t('navbar.switchLang')}
               </button>
-              <button
-                onClick={() => { setMenuOpen(false); onDemoClick() }}
-                className="btn-primary text-sm py-2.5"
-              >
-                {t('navbar.registerInterest')}
-              </button>
+              <a href="#contact" onClick={() => setMenuOpen(false)} className="btn-primary text-sm py-2.5">
+                {t('navbar.contact')}
+              </a>
             </div>
           </div>
         </div>
