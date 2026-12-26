@@ -8,3 +8,4 @@
 10063	IGNORE	(Permissions-Policy: sent by the host)
 10109	IGNORE	(Informational: the site is a single-page application)
 90004	IGNORE	(Cross-origin isolation headers: sent by the host)
+10055	IGNORE	(Content-Security-Policy in the page: frame-ancestors works only as a header, sent by the host)
