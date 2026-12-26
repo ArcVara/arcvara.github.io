@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-UdT5e33JeiCDDlwCNELTl+NukhiT9ChbGvkXxJNZnwA='; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'" />
+    <link rel="icon" type="image/svg+xml" href="/arcvara_favicon.svg" />
+    <link rel="icon" type="image/png" href="/arcvara_favicon.png" />
+    <link rel="apple-touch-icon" href="/arcvara_favicon_192.png" />
+    <script>
+      (function(l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search.slice(1).split('&').map(function(s) {
+            return s.replace(/~and~/g, '&')
+          })
+          window.history.replaceState(null, null,
+            l.pathname.slice(0, -1) + decoded[0] + (decoded[1] ? '&' + decoded[1] : '') + l.hash
+          )
+        }
+      }(window.location))
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ArcVara reads a bank's own systems, finds what breaks a Saudi cybersecurity control and shows the evidence: the system, the clause and the business it affects. Working proof of concept." />
+    <meta name="keywords" content="compliance evidence, enterprise architecture, SAMA CSF, NCA ECC-2:2024, PCI DSS, PDPL, Saudi banks, Saudi Arabia" />
+    <meta property="og:title" content="ArcVara: from your architecture to compliance evidence" />
+    <meta property="og:description" content="ArcVara reads a bank's own systems, finds what breaks a Saudi cybersecurity control and shows the evidence: the system, the clause and the business it affects. Working proof of concept." />
+    <meta property="og:image" content="https://arcvara.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image:alt" content="ArcVara: from your architecture to compliance evidence" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ArcVara" />
+    <meta name="theme-color" content="#0D1F3C" />
+    <title>ArcVara: from your architecture to compliance evidence</title>
+    <script type="module" crossorigin src="/assets/index-D_HTFczI.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BCMVaqxK.css">
+    <link rel="canonical" href="https://arcvara.github.io/en/terms/" />
+    <link rel="alternate" hreflang="en" href="https://arcvara.github.io/en/terms/" />
+    <link rel="alternate" hreflang="ar" href="https://arcvara.github.io/ar/terms/" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>ArcVara turns a bank's own architecture into compliance evidence. This page needs JavaScript.</noscript>
+  </body>
+</html>
