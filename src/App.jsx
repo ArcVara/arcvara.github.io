@@ -4,38 +4,31 @@ import { useTranslation } from 'react-i18next'
 import ErrorBoundary from './components/ErrorBoundary'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import ProblemSection from './components/ProblemSection'
-import SolutionSection from './components/SolutionSection'
-import ModulesSection from './components/ModulesSection'
-import DifferentiatorsSection from './components/DifferentiatorsSection'
-import ComplianceSection from './components/ComplianceSection'
-import IntegrationsSection from './components/IntegrationsSection'
-import TeamSection from './components/TeamSection'
-import CTASection from './components/CTASection'
+import { Problem, Product, Frameworks, Status, Team, Contact } from './components/Sections'
 import DemoModal from './components/DemoModal'
 import Footer from './components/Footer'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsConditions from './pages/TermsConditions'
 import DataRights from './pages/DataRights'
 
-function HomePage({ onDemoClick }) {
+function HomePage({ onContact }) {
   const { t } = useTranslation()
+  const asInvestor = () => onContact('investor')
+  const asIt = () => onContact('')
   return (
     <>
       <a href="#main" className="skip-link">{t('navbar.skipToContent')}</a>
-      <Navbar onDemoClick={onDemoClick} />
-      <main id="main">
-        <Hero onDemoClick={onDemoClick} />
-        <ProblemSection />
-        <SolutionSection />
-        <ModulesSection />
-        <DifferentiatorsSection />
-        <ComplianceSection />
-        <IntegrationsSection />
-        <TeamSection />
-        <CTASection onDemoClick={onDemoClick} />
+      <Navbar />
+      <main id="main" className="bg-white text-navy">
+        <Hero onInvestorClick={asInvestor} />
+        <Problem />
+        <Product />
+        <Frameworks />
+        <Status />
+        <Team />
+        <Contact onInvestorClick={asInvestor} onItClick={asIt} />
       </main>
-      <Footer onDemoClick={onDemoClick} />
+      <Footer />
     </>
   )
 }
@@ -74,7 +67,11 @@ function RootRedirect() {
 
 export default function App() {
   const [demoOpen, setDemoOpen] = useState(false)
-  const openDemo = useCallback(() => setDemoOpen(true), [])
+  const [visitor, setVisitor] = useState('')
+  const openDemo = useCallback((kind) => {
+    setVisitor(kind)
+    setDemoOpen(true)
+  }, [])
   const closeDemo = useCallback(() => setDemoOpen(false), [])
 
   return (
@@ -83,7 +80,7 @@ export default function App() {
         <div className="min-h-screen bg-navy text-white">
           <Routes>
             <Route path="/:lang" element={<LanguageWrapper />}>
-              <Route index element={<HomePage onDemoClick={openDemo} />} />
+              <Route index element={<HomePage onContact={openDemo} />} />
               <Route path="privacy-policy" element={<PrivacyPolicy />} />
               <Route path="terms" element={<TermsConditions />} />
               <Route path="data-rights" element={<DataRights />} />
@@ -91,7 +88,7 @@ export default function App() {
             <Route path="/" element={<RootRedirect />} />
             <Route path="*" element={<RootRedirect />} />
           </Routes>
-          <DemoModal open={demoOpen} onClose={closeDemo} />
+          <DemoModal open={demoOpen} visitor={visitor} onClose={closeDemo} />
         </div>
       </BrowserRouter>
     </ErrorBoundary>

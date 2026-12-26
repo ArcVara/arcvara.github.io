@@ -1,391 +1,208 @@
 {
   "meta": {
-    "title": "ArcVara: architecture-to-compliance evidence for Saudi regulated enterprises",
-    "description": "ArcVara turns an enterprise's own architecture data into evidence for Saudi cybersecurity controls, starting with SAMA-regulated banks. A working proof of concept on a modelled Saudi bank."
-  },
-  "status": {
-    "poc": "Proof of concept",
-    "first": "First release",
-    "planned": "Planned"
+    "title": "ArcVara: from your architecture to compliance evidence",
+    "description": "ArcVara reads a bank's own systems, finds what breaks a Saudi cybersecurity control and shows the evidence: the system, the clause and the business it affects. Working proof of concept."
   },
   "navbar": {
-    "platform": "Platform",
-    "modules": "Modules",
-    "compliance": "Compliance",
+    "example": "Example",
+    "product": "Product",
+    "status": "What works today",
     "team": "Team",
-    "registerInterest": "Register your interest",
+    "contact": "Contact",
+    "navLabel": "Main",
     "switchLang": "العربية",
     "homeLabel": "ArcVara home",
     "menuLabel": "Open or close the menu",
     "skipToContent": "Skip to content"
   },
   "hero": {
-    "badge": "For SAMA-regulated banks first",
-    "headline1": "From your architecture",
-    "headline2": "to compliance evidence.",
-    "subheadline": "ArcVara turns an enterprise's own architecture data into evidence for Saudi cybersecurity controls. One connected model covers the whole hybrid estate (own data centres, OCI, GCP, AWS, Azure and SaaS applications) and links every finding to the system that caused it, the business capability it affects and the control it breaks.",
-    "ctaRegister": "Register your interest",
-    "ctaHow": "See how it works",
-    "stats": [
-      { "value": "8", "label": "Modules on one model" },
-      { "value": "6", "label": "Analysis engines" },
-      { "value": "4", "label": "Frameworks in the first release" },
-      { "value": "Proof of concept", "label": "Runs on a modelled Saudi bank" }
-    ],
-    "statusNote": "ArcVara today is a working proof of concept on a modelled Saudi bank. It is not yet connected to live customer infrastructure."
+    "line1": "From your architecture",
+    "line2": "to compliance evidence.",
+    "sub": "ArcVara reads a bank's own systems, finds what breaks a Saudi cybersecurity control, and shows the proof: which system, which clause, which part of the business.",
+    "primary": "Arrange a walkthrough",
+    "secondary": "See the product",
+    "note": "Working proof of concept. Not yet connected to a customer's environment."
+  },
+  "trace": {
+    "title": "Three findings from our lab bank",
+    "tabsLabel": "Choose a finding",
+    "critical": "Critical",
+    "clause": "Control it breaks",
+    "business": "Business affected",
+    "fix": "Recommended fix",
+    "source": "The lab is a small working bank that we built with weaknesses on purpose. ArcVara found these by reading it.",
+    "items": [
+      {
+        "tab": "A path that should not exist",
+        "id": "F-0060",
+        "path": [
+          "Internet gateway",
+          "Card database"
+        ],
+        "broken": 1,
+        "link": "port 5432",
+        "what": "The internet gateway reaches the card database directly. The zone policy does not allow connections from the outer zone into cardholder data.",
+        "clause": "NCA ECC-2:2024 2-5-3-1",
+        "clauseName": "Network isolation and segmentation",
+        "business": [
+          "Card processing",
+          "Payments",
+          "Online banking",
+          "Customer accounts"
+        ],
+        "fix": "Remove the direct route. Access to cardholder systems should pass through the jump host with multi-factor authentication."
+      },
+      {
+        "tab": "An account that reaches too far",
+        "id": "F-0062",
+        "path": [
+          "postgres account",
+          "Test database",
+          "Internet gateway",
+          "Card database"
+        ],
+        "broken": 3,
+        "link": "",
+        "what": "An administrator account without multi-factor authentication is granted one test database. From there it can reach the production card database in 2 hops.",
+        "clause": "NCA ECC-2:2024 2-5-3-1",
+        "clauseName": "Network isolation and segmentation",
+        "business": [
+          "Card processing",
+          "Payments",
+          "Online banking",
+          "Customer accounts"
+        ],
+        "fix": "Restrict the onward route from the gateway to the card database to the service account that needs it, or remove the account's access to the test database."
+      },
+      {
+        "tab": "Personal data in clear text",
+        "id": "F-0031",
+        "path": [
+          "Accounts service",
+          "Core banking database"
+        ],
+        "broken": 1,
+        "link": "no encryption",
+        "what": "The accounts service sends personal data to the core banking database without encryption, across a zone boundary.",
+        "clause": "NCA ECC-2:2024 2-8-3-3",
+        "clauseName": "Encryption in transit and at rest",
+        "business": [
+          "Customer accounts",
+          "Online banking",
+          "Payments"
+        ],
+        "fix": "Enforce TLS 1.2 or later on the connection and disable the clear-text listener."
+      }
+    ]
   },
   "problem": {
-    "sectionLabel": "The problem",
-    "title1": "Banks prove compliance",
-    "titleGrad": "by hand,",
-    "title2": "after the fact",
-    "subtitle": "Regulated banks must show regulators, for every control, that it is met and where. Today that evidence is assembled by hand from many sources, and each tool sees only part of the picture.",
-    "items": [
+    "title": "Banks prove compliance by hand, after the fact",
+    "body": "A regulated bank has to show, control by control, that each one is in place and where. Today that proof is collected from spreadsheets, screenshots and exported files, and rebuilt for every audit.",
+    "body2": "Each tool sees one part: the network tool knows the path, the identity tool knows the account, the compliance tool knows the clause. What gets lost is that the three can be one and the same problem. ArcVara holds them in one connected model, so the answer comes with its evidence."
+  },
+  "product": {
+    "title": "The product, reading the lab bank",
+    "sub": "These are real screens. The lab has 15 systems, 87 accounts and 38 connections.",
+    "shots": [
       {
-        "tool": "Enterprise architecture tools",
-        "examples": "Application portfolios, capability maps",
-        "gap": "Model applications and business capabilities, mostly kept up to date by hand."
+        "title": "One score that explains itself",
+        "body": "135 open findings, 17 of them critical. 274 of 295 checks could be verified. The 21 that could not are listed instead of being counted as passed.",
+        "alt": "ArcVara dashboard: score 45, 135 open findings, 16 of 19 assessed controls with an open finding"
       },
       {
-        "tool": "GRC platforms",
-        "examples": "Controls, policies, evidence workflows",
-        "gap": "Track controls and evidence workflows, with the evidence itself collected by people."
+        "title": "Every finding gives its reason",
+        "body": "Which connection, from which address to which, and why it is flagged.",
+        "alt": "Finding on the connection from the internet gateway to the card database, marked critical, with the reason it was flagged"
       },
       {
-        "tool": "Network policy tools",
-        "examples": "Firewall policy management, network monitoring",
-        "gap": "Hold network topology and firewall rules, usually without the business context or a link to the control catalogue."
+        "title": "How far one account can go",
+        "body": "ArcVara follows the connections from each account and marks where a path crosses into card data.",
+        "alt": "Path of the postgres account through the test database and the internet gateway to the card database, marked as not allowed by the zone policy"
       },
       {
-        "tool": "Cloud consoles and cloud security tools",
-        "examples": "AWS, Azure, GCP, OCI",
-        "gap": "Check cloud configuration against frameworks; on-premises networks and business capabilities sit mostly outside their view."
-      },
-      {
-        "tool": "Diagramming tools",
-        "examples": "draw.io, Visio, Lucidchart",
-        "gap": "Drawings are made by hand, so they drift from the environment as it changes."
-      },
-      {
-        "tool": "Spreadsheets and shared folders",
-        "examples": "Exports, screenshots, questionnaires",
-        "gap": "Teams rebuild control evidence for every audit from documents, exports and screenshots."
+        "title": "An evidence pack for each control",
+        "body": "Pass rate, number of checks verified and open findings, ready to export as PDF or CSV.",
+        "alt": "List of controls with status, clause number, framework, pass rate, open findings and buttons for the PDF and CSV evidence packs"
       }
     ]
   },
-  "solution": {
-    "sectionLabel": "The solution",
-    "title1": "One connected model,",
-    "titleGrad": "from systems to evidence",
-    "subtitle": "Every finding knows which system caused it, which business capability it affects and which control it breaks. Evidence comes from the model instead of being rebuilt by hand for each audit.",
-    "chain": [
-      "Capabilities",
-      "Systems",
-      "Network, identity, data",
-      "Findings",
-      "Controls",
-      "Evidence"
-    ],
-    "diagramCaption": "This chain is the product. Every module feeds one part of it.",
-    "platformTagline": "Architecture-to-compliance evidence for Saudi regulated enterprises",
-    "pillars": [
-      {
-        "title": "One model for the hybrid estate",
-        "status": "poc",
-        "description": "Own data centres, OCI, GCP, AWS, Azure and SaaS applications such as ERP, CRM, core banking and Microsoft 365 style collaboration are held in one graph, with the business capabilities, systems, subnets, ports and identities in them. The model takes any mix of these. The proof of concept runs it on a modelled Saudi retail bank: 91 nodes, 119 relationships and 17 subnets across 10 locations."
-      },
-      {
-        "title": "How data gets in: file imports first",
-        "status": "first",
-        "description": "The first release loads files your teams can already export: a CSV or XLSX template, a ServiceNow CMDB export, Palo Alto and Fortinet configurations, and AD and Entra exports. Imports are read-only: ArcVara reads the files and never writes to the systems they came from. A bank can trial it without installing anything on its network. Connectors that read cloud tenancies and other sources automatically are planned for V1, with read-only accounts and read-only scopes. This decides only how data arrives, not what the model covers."
-      },
-      {
-        "title": "Six rule-based analysis engines",
-        "status": "poc",
-        "description": "Compliance, identity, lateral movement, segmentation, data governance and diagnosis checks run over the same graph. The explanations are rule-based: a console lists each engine's diagnoses. A conversational AI assistant is planned as an optional add-on. It will explain and answer only, and take no action in any customer system."
-      },
-      {
-        "title": "Installed in your environment",
-        "status": "planned",
-        "description": "ArcVara is built to be installed on-premises, in the client's environment: the client's data centre, the client's own cloud tenancy (OCI, GCP, AWS, Azure or a Saudi cloud provider, in an in-Kingdom region), or a mix of both. It uses no provider-specific managed service, so the same build runs in any of them. ArcVara is read-only: it reads and reports, and never changes, configures or writes to a client system. The only thing it may send out is a notification. Architecture metadata stays within the client's boundary. This is planned packaging: the proof of concept today runs on modelled data only."
-      }
-    ]
-  },
-  "modules": {
-    "sectionLabel": "Platform modules",
-    "title1": "Eight modules.",
-    "titleGrad": "One connected model.",
-    "subtitle": "Security & Compliance is the front door, and every other module feeds it. Screens for all eight modules run today in the proof of concept, on modelled reference data for a fictional bank.",
-    "frontDoorLabel": "The front door",
-    "fedByLabel": "Fed by the other seven modules",
-    "capabilitiesLabel": "Platform capabilities",
-    "capabilitiesSubtitle": "Three capabilities sit across all eight modules.",
-    "items": [
-      {
-        "name": "Business Architecture",
-        "users": "Enterprise architects · Strategy · Executives",
-        "description": "Business capabilities mapped to the systems that support them, so every finding can be traced up to the capability it affects."
-      },
-      {
-        "name": "Solution & Domain Architecture",
-        "users": "Solution architects · Tech leads",
-        "description": "Architecture diagrams linked to the graph, from high-level and low-level designs to sequence, flow and deployment views, so a shape can point to a real system in the model. Import from draw.io, Visio and Lucidchart is on the roadmap."
-      },
-      {
-        "name": "Infrastructure & Cloud",
-        "users": "Infrastructure · Cloud · DevOps teams",
-        "description": "The hybrid estate in one view: own data centres, OCI, GCP, AWS, Azure and SaaS applications, with their environments, subnets, systems and connections, drawn from one model. Imports of provider export files, and connectors that read them automatically, are planned for V1: OCI, GCP, AWS and Azure. Both are read-only."
-      },
-      {
-        "name": "Networking",
-        "users": "Network engineers · Security teams",
-        "description": "Subnets, zones, routes and catalogued ports, with a zone policy that sets tiers, required controls and allowed ingress for each network zone. Firewall configuration imports arrive in the first release; they are read-only, and ArcVara never changes a firewall rule."
-      },
-      {
-        "name": "API & Integration",
-        "users": "Developers · Integration architects",
-        "description": "An API workspace of saved call chains, collections and call-path hops between systems. Live production tracing is planned."
-      },
-      {
-        "name": "Security & Compliance",
-        "users": "CISO · Security · Compliance · Internal audit",
-        "description": "Findings from the analysis engines are mapped to controls in NCA ECC-2:2024, SAMA CSF and PCI DSS. Each finding links to a control and to the business capability it affects. The first release adds a control view, a finding workflow and an evidence pack per control and per framework, exported as PDF and CSV."
-      },
-      {
-        "name": "IAM & PAM",
-        "users": "Identity teams · Security · Compliance",
-        "description": "Privilege, MFA state, just-in-time access and last access, evaluated for identities across Active Directory, Azure Entra ID and Okta, in line with NCA ECC-2:2024 subdomain 2-2. AD and Entra exports are imported in the first release; Okta follows in V1. All of these are read-only."
-      },
-      {
-        "name": "Data Governance",
-        "users": "Data owners · Compliance · Security",
-        "description": "A metadata-level view of data stores: where they sit, how they are encrypted at rest and in transit, and whether their residency is in-region, out-of-region or unverified. ArcVara reads structure, never the data itself."
-      }
-    ],
-    "capabilities": [
-      {
-        "name": "Executive Dashboard",
-        "status": "poc",
-        "description": "Role-based views across all eight modules."
-      },
-      {
-        "name": "Notifications",
-        "status": "poc",
-        "description": "An alert feed for the whole platform."
-      },
-      {
-        "name": "AI Layer",
-        "status": "planned",
-        "description": "Today a console lists the engines' rule-based diagnoses. The conversational AI assistant is planned as an optional add-on that runs on-premises, on hardware the customer provides. It will explain and answer only, and take no action in any customer system."
-      }
-    ]
-  },
-  "differentiators": {
-    "sectionLabel": "Design choices",
-    "title1": "Designed for",
-    "titleGrad": "regulated buyers.",
-    "subtitle": "Six design choices behind the product, with what exists today and what is planned stated separately.",
-    "items": [
-      {
-        "title": "One connected model",
-        "description": "Own data centres, OCI, GCP, AWS, Azure and SaaS applications sit in one graph with the business capabilities, systems, subnets, ports and identities, so a finding can be traced up to the business capability and down to the port and the rule."
-      },
-      {
-        "title": "Rules before AI",
-        "description": "What ships first needs no accumulated data: rules flag gaps through the control catalogue and explain them. ArcVara makes no claims that need data it does not yet have. The conversational AI assistant is planned as an optional add-on that explains and answers, and takes no action in a customer system."
-      },
-      {
-        "title": "Import first, no agents",
-        "description": "The first release reads files your teams already export, so a bank can trial it without installing agents on its network. Discovery agents and connectors that read automatically are planned for V1, and they will read only. That is about how data gets in: the model covers data centres, cloud and SaaS from the start."
-      },
-      {
-        "title": "Works alongside your tools",
-        "description": "ArcVara does not replace enterprise architecture, GRC or cloud security tools. It connects what they each hold to the controls a Saudi regulator asks about. Each importer is a plug-in, so formats are added without touching the engines."
-      },
-      {
-        "title": "Saudi frameworks first",
-        "description": "The control catalogue is held as data, so adding a framework is configuration work, not engineering work. First release: NCA ECC-2:2024, SAMA CSF, PCI DSS v4.0.1 and technical evidence for PDPL."
-      },
-      {
-        "title": "Installed in your environment",
-        "description": "ArcVara is built to be installed in the client's environment (data centre or the client's own cloud tenancy, in an in-Kingdom region), or a mix of both. It uses no provider-specific managed service. ArcVara is read-only: it reads and reports, and never changes, configures or writes to a client system."
-      }
-    ]
-  },
-  "compliance": {
-    "sectionLabel": "Regulatory mapping",
-    "title1": "Mapped to the controls",
-    "titleGrad": "Saudi regulators ask about.",
-    "subtitle": "ArcVara maps findings from the architecture model to named controls. The examples below are illustrative, with clause numbers verified against the official NCA ECC-2:2024 publication and the SAMA Rulebook.",
-    "frameworkGroups": [
-      {
-        "label": "First release",
-        "status": "first",
-        "items": [
-          { "code": "NCA ECC-2:2024", "note": "Essential Cybersecurity Controls" },
-          { "code": "SAMA CSF", "note": "Cyber Security Framework for SAMA-regulated entities" },
-          { "code": "PCI DSS v4.0.1", "note": "Payment card data security" },
-          { "code": "PDPL", "note": "Technical evidence, not proof of legal compliance" }
-        ]
-      },
-      {
-        "label": "V1",
-        "status": "planned",
-        "items": [
-          { "code": "CCC-2:2024", "note": "NCA Cloud Cybersecurity Controls" },
-          { "code": "DCC-1:2022", "note": "NCA Data Cybersecurity Controls" },
-          { "code": "NDMO standards", "note": "Data management and personal data protection" },
-          { "code": "SAMA quantum cryptography inventory", "note": "Cryptographic asset inventory and classification" },
-          { "code": "CST cloud regulation", "note": "Cloud computing services" }
-        ]
-      },
-      {
-        "label": "Later",
-        "status": "planned",
-        "items": [
-          { "code": "ISO/IEC 27001:2022", "note": "" },
-          { "code": "NIST CSF 2.0", "note": "" },
-          { "code": "SOC 2", "note": "" }
-        ]
-      }
-    ],
-    "examplesLabel": "Illustrative mappings",
-    "manualLabel": "Manual today",
-    "automatedLabel": "With ArcVara",
-    "automations": [
-      {
-        "framework": "NCA ECC-2:2024",
-        "clause": "2-5",
-        "control": "Network Security Management (including 2-5-3-1 segmentation and 2-5-3-2 isolation of production from test and development networks)",
-        "manual": "Compliance officers read network configurations by hand to verify production and staging segregation.",
-        "automated": "Builds subnets, zones and rules from firewall configurations; flags any route or connection that bypasses defined segmentation boundaries."
-      },
-      {
-        "framework": "NCA ECC-2:2024",
-        "clause": "4-2",
-        "control": "Cloud Computing and Hosting Cybersecurity",
-        "manual": "Tracking assets across hybrid and multi-cloud estates by hand.",
-        "automated": "Flags unregistered or non-compliant assets and checks the estate against approved designs; continuous cloud reads with V1 connectors."
-      },
-      {
-        "framework": "NCA ECC-2:2024",
-        "clause": "4-1",
-        "control": "Third-Party Cybersecurity",
-        "manual": "No automated view of which external systems and APIs the institution depends on.",
-        "automated": "Maps external API dependencies and integrations; surfaces third-party access paths; flags connections outside approved boundaries."
-      }
-    ],
-    "note": "These examples describe how the first release works from imported files. The proof of concept runs its checks on a modelled reference bank; continuous reads arrive with V1 connectors, which are planned.",
-    "residencyTitle": "Data residency",
-    "residency": "Data residency is assessed against NDMO data-localisation requirements, with PDPL and the CST cloud regulation as related sources. It is not an ECC-2:2024 control. Stores are classified as in-region, out-of-region or unverified; cloud-protection controls follow NCA ECC-2:2024 subdomain 4-2."
-  },
-  "integrations": {
-    "sectionLabel": "Coverage and imports",
-    "title1": "The whole hybrid estate",
-    "titleGrad": "in one model.",
-    "subtitle": "Two separate questions: what the model covers, and how data gets into it. The model covers every part of the estate today, on the modelled bank. Data arrives through file imports first; connectors that read automatically are planned for V1.",
-    "footer": "Imports and connectors marked Planned are not available today. The proof of concept runs on modelled data and has not been connected to live client infrastructure.",
-    "when": { "v1": "V1", "later": "After V1" },
-    "coverage": {
-      "label": "What the model covers",
-      "status": "poc",
-      "note": "Every location is part of the same model, with its systems, networks, identities and data.",
-      "onprem": { "name": "Own data centres", "detail": "Primary and disaster recovery sites, and colocation" },
-      "cloud": {
-        "name": "Public cloud, in the bank's own tenancy",
-        "providers": [
-          { "name": "OCI", "detail": "Tenancies and compartments" },
-          { "name": "GCP", "detail": "Projects" },
-          { "name": "AWS", "detail": "Accounts" },
-          { "name": "Azure", "detail": "Subscriptions" }
-        ]
-      },
-      "saas": { "name": "SaaS and enterprise applications", "detail": "ERP, CRM, core banking and Microsoft 365 style collaboration, whether installed, vendor-hosted or SaaS" },
-      "more": "Saudi cloud providers and vendor-hosted systems are modelled in the same way.",
-      "boundaryTitle": "SaaS and vendor-hosted systems",
-      "boundary": "ArcVara assesses the bank's side only: where the data sits, the connection to it, single sign-on, which data goes to it and the vendor record. It does not assess the vendor's own platform."
-    },
-    "intake": {
-      "label": "How data gets in",
-      "note": "File imports first, read-only. Connectors that read a source automatically are planned for V1, with read-only accounts and read-only scopes. The status says when each import or connector arrives; it does not change what the model covers.",
-      "readOnlyTitle": "Read-only by design",
-      "readOnly": "ArcVara reads and reports. It never changes, configures, starts, stops or writes to any customer system. Imports read files that the customer exports and uploads. Connectors, planned for V1, use read-only accounts and read-only scopes. The planned AI assistant explains and answers, and takes no action in a customer system. Where ArcVara suggests a fix, it is text for people to apply; ArcVara never runs a fix. The only thing it may send out is a notification.",
-      "groups": [
-        {
-          "category": "Any location: CMDB and generic template",
-          "note": "In the first release, systems in a data centre, a cloud tenancy or a SaaS application are loaded this way.",
-          "items": [
-            { "name": "Generic CSV or XLSX template", "status": "first" },
-            { "name": "ServiceNow CMDB export", "status": "first" }
-          ]
-        },
-        {
-          "category": "Identity",
-          "items": [
-            { "name": "Active Directory user and group exports", "status": "first" },
-            { "name": "Azure Entra ID user and group exports", "status": "first" },
-            { "name": "Okta", "when": "v1", "status": "planned" },
-            { "name": "LDAP", "when": "later", "status": "planned" }
-          ]
-        },
-        {
-          "category": "Firewalls and network",
-          "items": [
-            { "name": "Palo Alto Networks configuration files", "status": "first" },
-            { "name": "Fortinet FortiGate configuration files", "status": "first" },
-            { "name": "Check Point, Cisco ASA and FTD, F5 BIG-IP", "when": "v1", "status": "planned" },
-            { "name": "Palo Alto Panorama, WAF platforms", "when": "later", "status": "planned" }
-          ]
-        },
-        {
-          "category": "Own data centres",
-          "note": "First release: loaded through the CMDB, firewall and identity imports. Automatic discovery comes later.",
-          "items": [
-            { "name": "SNMP-based network discovery", "when": "later", "status": "planned" },
-            { "name": "VLANs and LAN, WAN, MAN topology", "when": "later", "status": "planned" },
-            { "name": "Server inventory", "when": "later", "status": "planned" }
-          ]
-        },
-        {
-          "category": "Public cloud",
-          "note": "First release: loaded through the generic template or a CMDB export. Provider imports and connectors follow.",
-          "items": [
-            { "name": "OCI", "detail": "Export files, then a live connector", "when": "v1", "status": "planned" },
-            { "name": "GCP", "detail": "Export files, then a live connector", "when": "v1", "status": "planned" },
-            { "name": "AWS", "detail": "Export files, then a live connector", "when": "v1", "status": "planned" },
-            { "name": "Azure", "detail": "Export files, then a live connector", "when": "v1", "status": "planned" }
-          ]
-        },
-        {
-          "category": "SaaS and enterprise applications",
-          "note": "First release: recorded through the generic template. Product connectors come later.",
-          "items": [
-            { "name": "SAP S/4HANA", "when": "later", "status": "planned" },
-            { "name": "Oracle ERP", "when": "later", "status": "planned" }
-          ]
-        }
+  "frameworks": {
+    "title": "Built for Saudi rules first",
+    "body": "30 rules check the model against 22 controls in four frameworks.",
+    "colFramework": "Framework",
+    "colOwner": "Issued by",
+    "colControls": "Controls checked",
+    "rows": [
+      [
+        "NCA ECC-2:2024",
+        "National Cybersecurity Authority",
+        "12"
+      ],
+      [
+        "SAMA CSF",
+        "Saudi Central Bank",
+        "5"
+      ],
+      [
+        "PDPL",
+        "Saudi Data and AI Authority",
+        "3"
+      ],
+      [
+        "PCI DSS v4.0.1",
+        "PCI Security Standards Council",
+        "2"
       ]
-    },
-    "later": {
-      "label": "More sources after V1",
-      "status": "planned",
-      "note": "R&D pipeline, scoped and scheduled later.",
-      "categories": [
-        { "category": "Containers", "items": ["Red Hat OpenShift", "Kubernetes"] },
-        { "category": "CI/CD and DevOps", "items": ["Jenkins", "GitLab CI", "GitHub Actions", "ArgoCD"] },
-        { "category": "API management and middleware", "items": ["Kong", "Apigee", "AWS API Gateway", "MuleSoft", "WSO2", "IBM MQ"] },
-        { "category": "SIEM and monitoring", "items": ["IBM QRadar", "Splunk", "Datadog", "Grafana", "ELK Stack"] },
-        { "category": "Diagramming import", "items": ["draw.io", "Visio", "Lucidchart"] }
+    ],
+    "note": "ArcVara checks the part of each control that can be read from systems. It does not replace an audit."
+  },
+  "status": {
+    "title": "What works today, and what comes next",
+    "todayTitle": "Works today",
+    "nextTitle": "Next",
+    "today": [
+      "Reading a running environment through an agent: containers, PostgreSQL databases, firewall rules, certificates and API descriptions. Proven in our lab.",
+      "Importing files from ServiceNow, Palo Alto, Fortinet, Active Directory and Entra ID",
+      "Findings with an owner, a due date and an approval step before a risk is accepted",
+      "Running a real API flow from end to end against test systems",
+      "PDF and CSV evidence packs"
+    ],
+    "next": [
+      "A first pilot with a regulated bank",
+      "Outside review of the control mappings by a compliance expert",
+      "Reading cloud accounts directly",
+      "Single sign-on with the bank's own directory",
+      "An AI assistant that explains findings"
+    ],
+    "principlesTitle": "Made for a bank's own network",
+    "principles": [
+      [
+        "It only reads",
+        "ArcVara never changes the systems it reads. API flow runs are limited to test systems."
+      ],
+      [
+        "It stays inside",
+        "It is installed in the bank's own environment, and the architecture data stays there."
+      ],
+      [
+        "It says what it does not know",
+        "A fact that no source recorded is shown as not verified, never as passed."
       ]
-    }
+    ]
+  },
+  "contact": {
+    "title": "Talk to the founders",
+    "investorTitle": "Investors and accelerator programmes",
+    "investorBody": "See the lab bank live, from a weakness in a system to the clause it breaks, and ask us anything about the product and the plan.",
+    "investorButton": "Arrange a walkthrough",
+    "itTitle": "IT, security and compliance leaders",
+    "itBody": "Tell us what your audits ask for. We are in early conversations and looking for the first pilot.",
+    "itButton": "Register your interest",
+    "direct": "Or contact us directly"
   },
   "team": {
-    "sectionLabel": "The team",
-    "title1": "Founders who know the buyer",
-    "titleGrad": "from the inside.",
+    "title": "Founders who know the buyer from the inside",
     "subtitle": "ArcVara is co-founded by an enterprise architect with over 10 years in GCC banking, logistics, and oil and gas, and a data scientist from the energy sector. Every module maps to work the founders have done inside regulated enterprises: hybrid estates, integration layers, cloud architecture and regulatory remediation.",
-    "credentialsLabel": "Credentials and background",
-    "tagline": "A Saudi company, building for Saudi regulated enterprises first.",
     "expertise": [
       {
         "area": "Enterprise architecture in banking",
@@ -400,36 +217,24 @@
         "description": "Cloud and hybrid architecture in regulated environments, covering segmentation, IAM, WAF, disaster recovery and in-country hosting, and the remediation of findings under SAMA regulatory audit."
       }
     ],
+    "credentialsLabel": "Credentials and background",
     "credentials": [
-      "TOGAF certified", "PMP certified", "Google Cloud certified", "OCI certified",
-      "MSc High Performance and Cloud Computing, KFUPM", "MSc Artificial Intelligence, KFUPM",
-      "BSc Software Engineering", "Saudi banking", "Logistics", "Oil and gas",
+      "TOGAF certified",
+      "PMP certified",
+      "Google Cloud certified",
+      "OCI certified",
+      "MSc High Performance and Cloud Computing, KFUPM",
+      "MSc Artificial Intelligence, KFUPM",
+      "BSc Software Engineering",
+      "Saudi banking",
+      "Logistics",
+      "Oil and gas",
       "Energy sector data science"
-    ]
-  },
-  "cta": {
-    "sectionLabel": "Early conversations",
-    "title1": "Help shape",
-    "titleGrad": "the first release.",
-    "subtitle": "ArcVara is a working proof of concept, in early validation conversations with IT leaders at regulated enterprises. Register your interest and we will arrange a call to walk through the demo on the modelled bank and hear what your audits need.",
-    "button": "Register your interest",
-    "tagline": "CISOs · Compliance and GRC teams · Security architects · Enterprise architects"
+    ],
+    "tagline": "A Saudi company, building for Saudi regulated enterprises first."
   },
   "footer": {
     "tagline": "Architecture-to-compliance evidence for Saudi regulated enterprises.",
-    "getInTouch": "Get in touch",
-    "platform": "Platform",
-    "company": "Company",
-    "contact": "Contact",
-    "platformLinks": [
-      "Security & Compliance",
-      "IAM & PAM",
-      "Data Governance",
-      "Networking",
-      "All 8 modules"
-    ],
-    "companyLinks": ["About", "Team", "Regulatory mapping", "Coverage and imports"],
-    "registerInterest": "Register your interest",
     "location": "Saudi Arabia",
     "copyright": "© {{year}} ArcVara. All rights reserved.",
     "statusLine": "Proof-of-concept stage",
@@ -456,9 +261,13 @@
     "close": "Close",
     "mailSubject": "ArcVara: registration of interest",
     "roles": [
-      "CISO / CIO / CTO", "Security / Compliance / GRC", "Internal audit / Risk",
-      "Enterprise or solution architect", "Infrastructure / Cloud / DevOps",
-      "Investor", "Other"
+      "CISO / CIO / CTO",
+      "Security / Compliance / GRC",
+      "Internal audit / Risk",
+      "Enterprise or solution architect",
+      "Infrastructure / Cloud / DevOps",
+      "Investor or accelerator programme",
+      "Other"
     ]
   },
   "legal": {
@@ -477,7 +286,9 @@
         },
         {
           "title": "2. Information We Collect",
-          "paragraphs": ["We collect the following categories of information:"],
+          "paragraphs": [
+            "We collect the following categories of information:"
+          ],
           "list": [
             "Contact information you choose to send us (name, business email address, organisation name, and role) when you register your interest or contact us. The register form on this website sends nothing by itself: it prepares a message in your own email app, and we receive your details only if you send it.",
             "Communications: emails and messages you send to us."
@@ -490,17 +301,23 @@
         },
         {
           "title": "3. How We Use Your Information",
-          "paragraphs": ["We use the information we collect to:"],
+          "paragraphs": [
+            "We use the information we collect to:"
+          ],
           "list": [
             "Respond to your enquiries and register your interest in the ArcVara platform.",
             "Send you relevant updates about the platform, where you have consented to receive them.",
             "Comply with our legal obligations."
           ],
-          "paragraphsAfter": ["We will not sell, rent, or share your personal information with third parties for their own marketing purposes."]
+          "paragraphsAfter": [
+            "We will not sell, rent, or share your personal information with third parties for their own marketing purposes."
+          ]
         },
         {
           "title": "4. Legal Basis for Processing",
-          "paragraphs": ["We process your personal information on the following legal bases:"],
+          "paragraphs": [
+            "We process your personal information on the following legal bases:"
+          ],
           "list": [
             "Consent: where you have sent us your details or opted in to communications.",
             "Legitimate interests: for improving our services, where this does not override your rights.",
@@ -509,7 +326,9 @@
         },
         {
           "title": "5. Data Retention",
-          "paragraphs": ["We retain personal information only for as long as necessary for the purposes set out in this policy, or as required by applicable law. Contact information you send us to register your interest is retained for up to 24 months, after which it is deleted or anonymised unless an active relationship exists."]
+          "paragraphs": [
+            "We retain personal information only for as long as necessary for the purposes set out in this policy, or as required by applicable law. Contact information you send us to register your interest is retained for up to 24 months, after which it is deleted or anonymised unless an active relationship exists."
+          ]
         },
         {
           "title": "6. Data Sharing",
@@ -520,19 +339,27 @@
         },
         {
           "title": "7. Cookies",
-          "paragraphs": ["This website sets no cookies and uses no analytics or tracking technologies. It keeps one item in your browser's local storage: your language choice (English or Arabic), so that the site opens in the same language on your next visit. That item stays in your browser and is not sent to us. You can clear it at any time through your browser settings."]
+          "paragraphs": [
+            "This website sets no cookies and uses no analytics or tracking technologies. It keeps one item in your browser's local storage: your language choice (English or Arabic), so that the site opens in the same language on your next visit. That item stays in your browser and is not sent to us. You can clear it at any time through your browser settings."
+          ]
         },
         {
           "title": "8. Security",
-          "paragraphs": ["We implement appropriate technical and organisational measures to protect your personal information against unauthorised access, loss, or disclosure. However, no method of transmission over the internet is completely secure, and we cannot guarantee absolute security."]
+          "paragraphs": [
+            "We implement appropriate technical and organisational measures to protect your personal information against unauthorised access, loss, or disclosure. However, no method of transmission over the internet is completely secure, and we cannot guarantee absolute security."
+          ]
         },
         {
           "title": "9. Your Rights",
-          "paragraphs": ["Under the Kingdom of Saudi Arabia's Personal Data Protection Law (PDPL) and other applicable law, you may have the right to be informed about the collection of your personal information, the right of access to it, the right to request its correction and the right to request its destruction. Please see our Data Rights page for full details and how to exercise these rights. The Saudi Data and AI Authority (SDAIA) is the supervisory authority for the PDPL."]
+          "paragraphs": [
+            "Under the Kingdom of Saudi Arabia's Personal Data Protection Law (PDPL) and other applicable law, you may have the right to be informed about the collection of your personal information, the right of access to it, the right to request its correction and the right to request its destruction. Please see our Data Rights page for full details and how to exercise these rights. The Saudi Data and AI Authority (SDAIA) is the supervisory authority for the PDPL."
+          ]
         },
         {
           "title": "10. Contact",
-          "paragraphs": ["For any questions about this Privacy Policy or how we handle your personal data, please contact us at:"]
+          "paragraphs": [
+            "For any questions about this Privacy Policy or how we handle your personal data, please contact us at:"
+          ]
         }
       ]
     },
@@ -548,7 +375,9 @@
         },
         {
           "title": "2. Use of the Website",
-          "paragraphs": ["You may use this website for lawful purposes only. You agree not to:"],
+          "paragraphs": [
+            "You may use this website for lawful purposes only. You agree not to:"
+          ],
           "list": [
             "Use the website in any way that violates applicable local, national, or international laws or regulations.",
             "Attempt to gain unauthorised access to any part of the website or its underlying systems.",
@@ -580,23 +409,33 @@
         },
         {
           "title": "6. Third-Party Links",
-          "paragraphs": ["This website may contain links to third-party websites. These links are provided for your convenience only. ArcVara has no control over those sites and is not responsible for their content or privacy practices. Linking to a third-party site does not imply our endorsement."]
+          "paragraphs": [
+            "This website may contain links to third-party websites. These links are provided for your convenience only. ArcVara has no control over those sites and is not responsible for their content or privacy practices. Linking to a third-party site does not imply our endorsement."
+          ]
         },
         {
           "title": "7. Privacy",
-          "paragraphs": ["Your use of this website is also subject to our Privacy Policy, which is incorporated into these Terms by reference."]
+          "paragraphs": [
+            "Your use of this website is also subject to our Privacy Policy, which is incorporated into these Terms by reference."
+          ]
         },
         {
           "title": "8. Changes to These Terms",
-          "paragraphs": ["We reserve the right to modify these Terms at any time. Changes will be posted on this page with an updated revision date. Your continued use of the website after any changes constitutes your acceptance of the revised Terms."]
+          "paragraphs": [
+            "We reserve the right to modify these Terms at any time. Changes will be posted on this page with an updated revision date. Your continued use of the website after any changes constitutes your acceptance of the revised Terms."
+          ]
         },
         {
           "title": "9. Governing Law",
-          "paragraphs": ["These Terms are governed by and construed in accordance with the laws of the Kingdom of Saudi Arabia. Any disputes arising from these Terms or your use of this website shall be subject to the exclusive jurisdiction of the courts of the Kingdom of Saudi Arabia."]
+          "paragraphs": [
+            "These Terms are governed by and construed in accordance with the laws of the Kingdom of Saudi Arabia. Any disputes arising from these Terms or your use of this website shall be subject to the exclusive jurisdiction of the courts of the Kingdom of Saudi Arabia."
+          ]
         },
         {
           "title": "10. Contact",
-          "paragraphs": ["If you have any questions about these Terms, please contact us at:"]
+          "paragraphs": [
+            "If you have any questions about these Terms, please contact us at:"
+          ]
         }
       ]
     },
@@ -605,11 +444,15 @@
       "sections": [
         {
           "title": "1. Your Rights Over Your Data",
-          "paragraphs": ["ArcVara respects your right to control your personal information. Depending on the laws applicable in your jurisdiction, including the Kingdom of Saudi Arabia's Personal Data Protection Law (PDPL) and other applicable law, you may have the following rights:"]
+          "paragraphs": [
+            "ArcVara respects your right to control your personal information. Depending on the laws applicable in your jurisdiction, including the Kingdom of Saudi Arabia's Personal Data Protection Law (PDPL) and other applicable law, you may have the following rights:"
+          ]
         },
         {
           "title": "2. Right to Be Informed",
-          "paragraphs": ["You have the right to be informed of the legal basis for collecting your personal information and of the purpose of collecting it. Our Privacy Policy sets out both."]
+          "paragraphs": [
+            "You have the right to be informed of the legal basis for collecting your personal information and of the purpose of collecting it. Our Privacy Policy sets out both."
+          ]
         },
         {
           "title": "3. Right of Access",
@@ -620,18 +463,24 @@
         },
         {
           "title": "4. Right to Request Correction",
-          "paragraphs": ["If the personal information we hold about you is inaccurate or incomplete, you have the right to request that we correct or complete it. We will act on verified correction requests promptly."]
+          "paragraphs": [
+            "If the personal information we hold about you is inaccurate or incomplete, you have the right to request that we correct or complete it. We will act on verified correction requests promptly."
+          ]
         },
         {
           "title": "5. Right to Request Destruction",
-          "paragraphs": ["You may request that we destroy your personal information. We will honour this request where:"],
+          "paragraphs": [
+            "You may request that we destroy your personal information. We will honour this request where:"
+          ],
           "list": [
             "The information is no longer necessary for the purpose for which it was collected.",
             "You withdraw consent on which processing is based (where applicable).",
             "You object to processing and there are no overriding legitimate grounds to continue.",
             "The information has been unlawfully processed."
           ],
-          "paragraphsAfter": ["We may retain certain information where required by law or for the establishment, exercise, or defence of legal claims."]
+          "paragraphsAfter": [
+            "We may retain certain information where required by law or for the establishment, exercise, or defence of legal claims."
+          ]
         },
         {
           "title": "6. Rights Relating to the ArcVara Platform",
@@ -642,12 +491,16 @@
         },
         {
           "title": "7. How to Exercise Your Rights",
-          "paragraphs": ["To exercise any of the rights described above, please submit your request in writing to:"],
+          "paragraphs": [
+            "To exercise any of the rights described above, please submit your request in writing to:"
+          ],
           "requestBox": {
             "title": "Data Rights Requests",
             "note": "Please include \"Data Rights Request\" in the subject line, your full name, and a description of the right you wish to exercise."
           },
-          "paragraphsAfter": ["We may need to verify your identity before processing your request. We will not charge a fee for reasonable requests, though we reserve the right to charge for manifestly unfounded or excessive requests."]
+          "paragraphsAfter": [
+            "We may need to verify your identity before processing your request. We will not charge a fee for reasonable requests, though we reserve the right to charge for manifestly unfounded or excessive requests."
+          ]
         },
         {
           "title": "8. Complaints",
