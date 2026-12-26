@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -7,7 +7,8 @@ import tailwindcss from '@tailwindcss/vite'
 
 const SITE = 'https://arcvara.github.io'
 const LANGS = ['en', 'ar']
-const PAGES = ['', 'privacy-policy', 'terms', 'data-rights']
+const FONTS = { en: 'inter-latin-wght', ar: 'cairo-arabic-wght' }
+const PAGES = ['', 'modules', 'compliance', 'coverage', 'privacy-policy', 'terms', 'data-rights']
 
 // The host sends no security headers of its own, so the policy is written into the page.
 // The one inline script of index.html is allowed by its hash.
@@ -52,18 +53,25 @@ function pagePerAddress() {
     configResolved(config) { outDir = config.build.outDir },
     writeBundle() {
       const html = readFileSync(join(outDir, 'index.html'), 'utf8')
+      const assets = readdirSync(join(outDir, 'assets'))
       for (const lang of LANGS) {
-        const { meta } = JSON.parse(readFileSync(`src/i18n/locales/${lang}/translation.json`, 'utf8'))
-        const page = html
-          .replace('<html lang="en">', `<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">`)
-          .replace(/<title>[^<]*<\/title>/, () => `<title>${meta.title}</title>`)
-          .replace(/(<meta name="description" content=")[^"]*/, (_, start) => start + meta.description)
-          .replace(/(<meta property="og:title" content=")[^"]*/, (_, start) => start + meta.title)
-          .replace(/(<meta property="og:description" content=")[^"]*/, (_, start) => start + meta.description)
+        // The main font of the language starts loading with the page, so the text does not move when it arrives.
+        const font = assets.find((name) => name.startsWith(FONTS[lang]))
+        const text = JSON.parse(readFileSync(`src/i18n/locales/${lang}/translation.json`, 'utf8'))
         for (const path of PAGES) {
+          const detail = text[path]?.page
+          const title = detail ? `${detail.title} | ArcVara` : text.meta.title
+          const description = detail ? detail.lead : text.meta.description
+          const page = html
+            .replace('<html lang="en">', `<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">`)
+            .replace(/<title>[^<]*<\/title>/, () => `<title>${title}</title>`)
+            .replace(/(<meta name="description" content=")[^"]*/, (_, start) => start + description)
+            .replace(/(<meta property="og:title" content=")[^"]*/, (_, start) => start + title)
+            .replace(/(<meta property="og:description" content=")[^"]*/, (_, start) => start + description)
           const dir = join(outDir, lang, path)
           mkdirSync(dir, { recursive: true })
           const links = [
+            `<link rel="preload" href="/assets/${font}" as="font" type="font/woff2" crossorigin />`,
             `<link rel="canonical" href="${address(lang, path)}" />`,
             ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${address(l, path)}" />`),
           ]
