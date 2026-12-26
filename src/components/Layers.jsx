@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { prefersStill, useSite } from '../site'
 import MotionButton from './MotionButton'
+import Tx, { drawnText } from './Tx'
 
 const WIDTH = 690
 const CRITICAL = 3
@@ -52,12 +53,12 @@ export default function Layers() {
               </g>
               <line x1={x(312)} y1={y} x2={x(344)} y2={y} />
               <text className="layer-name" x={x(354)} y={y - 6}>{name}</text>
-              <text className="layer-value" x={x(354)} y={y + 18}>{values[i]}</text>
+              <text className="layer-value" x={x(354)} y={y + 18}>{drawnText(values[i])}</text>
             </g>
           )
         })}
       </svg>
-      <p className="layers-now" aria-hidden="true"><b>{layers[at]}</b> {values[at]}</p>
+      <p className="layers-now" aria-hidden="true"><b>{layers[at]}</b> <Tx>{values[at]}</Tx></p>
       <div className="layers-caption">
         <span>{t('hero.caption')}</span>
         <MotionButton />
