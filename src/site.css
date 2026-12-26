@@ -207,6 +207,8 @@
   .coverage p { margin-top: .3rem; }
   .coverage ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; margin-top: .9rem; }
   .coverage li { padding: .9rem .25rem; border-radius: 9px; background: var(--dark); text-align: center; font-size: 1.125rem; }
+  .coverage .platforms { grid-template-columns: minmax(0, 1fr); }
+  .coverage .platforms li { padding-block: .55rem; font-size: 1rem; }
   .coverage small { display: block; padding-inline: .25rem; color: var(--soft); font-size: .85rem; line-height: 1.35; }
 
   /* Team and contact */

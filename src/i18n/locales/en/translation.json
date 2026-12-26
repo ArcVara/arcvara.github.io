@@ -423,7 +423,11 @@
     "more": "How data gets in, source by source",
     "onprem": {
       "name": "Own data centres",
-      "detail": "Primary and disaster recovery sites, and colocation"
+      "detail": "Primary and disaster recovery sites, and colocation",
+      "platforms": [
+        "Red Hat OpenShift",
+        "VMware"
+      ]
     },
     "cloud": {
       "name": "Public cloud, in the bank's own tenancy",
@@ -536,6 +540,12 @@
               "status": "lab"
             },
             {
+              "name": "Red Hat OpenShift and Kubernetes",
+              "detail": "Clusters are part of the model today, through the template or a CMDB export. Reading them automatically is planned",
+              "when": "later",
+              "status": "planned"
+            },
+            {
               "name": "SNMP-based network discovery",
               "when": "later",
               "status": "planned"
@@ -606,13 +616,6 @@
       "laterTitle": "More sources after V1",
       "laterLead": "R&D pipeline, scoped and scheduled later.",
       "later": [
-        {
-          "category": "Containers",
-          "items": [
-            "Red Hat OpenShift",
-            "Kubernetes"
-          ]
-        },
         {
           "category": "CI/CD and DevOps",
           "items": [

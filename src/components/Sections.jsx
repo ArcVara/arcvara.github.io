@@ -185,6 +185,9 @@ export function CoverageBlocks({ detailed }) {
         <Icon name="server" />
         <h3>{t('coverage.onprem.name')}</h3>
         <p className="soft small">{t('coverage.onprem.detail')}</p>
+        <ul className="platforms">
+          {list('coverage.onprem.platforms').map((name) => <li key={name}><b>{name}</b></li>)}
+        </ul>
       </div>
       <div>
         <Icon name="cloud" />

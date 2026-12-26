@@ -423,7 +423,11 @@
     "more": "كيف تدخل البيانات، مصدراً مصدراً",
     "onprem": {
       "name": "مراكز البيانات الخاصة",
-      "detail": "الموقع الرئيسي وموقع التعافي من الكوارث، ومواقع الاستضافة المشتركة"
+      "detail": "الموقع الرئيسي وموقع التعافي من الكوارث، ومواقع الاستضافة المشتركة",
+      "platforms": [
+        "Red Hat OpenShift",
+        "VMware"
+      ]
     },
     "cloud": {
       "name": "السحابة العامة، في حساب البنك نفسه",
@@ -536,6 +540,12 @@
               "status": "lab"
             },
             {
+              "name": "Red Hat OpenShift و Kubernetes",
+              "detail": "العناقيد جزء من النموذج اليوم عبر القالب أو تصدير CMDB. أما قراءتها آلياً فمخطط لها",
+              "when": "later",
+              "status": "planned"
+            },
+            {
               "name": "اكتشاف الشبكات عبر SNMP",
               "when": "later",
               "status": "planned"
@@ -606,13 +616,6 @@
       "laterTitle": "مصادر أخرى بعد الإصدار V1",
       "laterLead": "مسار البحث والتطوير، يُحدَّد نطاقه وموعده لاحقاً.",
       "later": [
-        {
-          "category": "الحاويات",
-          "items": [
-            "Red Hat OpenShift",
-            "Kubernetes"
-          ]
-        },
         {
           "category": "التسليم المستمر (CI/CD) وأدوات DevOps",
           "items": [
