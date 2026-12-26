@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 const SITE = 'https://arcvara.github.io'
 const LANGS = ['en', 'ar']
-const PAGES = ['', 'privacy-policy', 'terms', 'data-rights']
+const PAGES = ['', 'modules', 'compliance', 'coverage', 'privacy-policy', 'terms', 'data-rights']
 
 // The host sends no security headers of its own, so the policy is written into the page.
 // The one inline script of index.html is allowed by its hash.
@@ -53,14 +53,17 @@ function pagePerAddress() {
     writeBundle() {
       const html = readFileSync(join(outDir, 'index.html'), 'utf8')
       for (const lang of LANGS) {
-        const { meta } = JSON.parse(readFileSync(`src/i18n/locales/${lang}/translation.json`, 'utf8'))
-        const page = html
-          .replace('<html lang="en">', `<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">`)
-          .replace(/<title>[^<]*<\/title>/, () => `<title>${meta.title}</title>`)
-          .replace(/(<meta name="description" content=")[^"]*/, (_, start) => start + meta.description)
-          .replace(/(<meta property="og:title" content=")[^"]*/, (_, start) => start + meta.title)
-          .replace(/(<meta property="og:description" content=")[^"]*/, (_, start) => start + meta.description)
+        const text = JSON.parse(readFileSync(`src/i18n/locales/${lang}/translation.json`, 'utf8'))
         for (const path of PAGES) {
+          const detail = text[path]?.page
+          const title = detail ? `${detail.title} | ArcVara` : text.meta.title
+          const description = detail ? detail.lead : text.meta.description
+          const page = html
+            .replace('<html lang="en">', `<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">`)
+            .replace(/<title>[^<]*<\/title>/, () => `<title>${title}</title>`)
+            .replace(/(<meta name="description" content=")[^"]*/, (_, start) => start + description)
+            .replace(/(<meta property="og:title" content=")[^"]*/, (_, start) => start + title)
+            .replace(/(<meta property="og:description" content=")[^"]*/, (_, start) => start + description)
           const dir = join(outDir, lang, path)
           mkdirSync(dir, { recursive: true })
           const links = [

@@ -6,7 +6,7 @@ import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 
 const base = (process.argv[2] || 'http://127.0.0.1:4173').replace(/\/$/, '')
-const pages = ['', '/privacy-policy', '/terms', '/data-rights']
+const pages = ['', '/modules', '/compliance', '/coverage', '/privacy-policy', '/terms', '/data-rights']
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 
 const browser = await chromium.launch()

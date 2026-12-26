@@ -2,13 +2,14 @@ import { Fragment, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Tx from './Tx'
 
-// A finding of the lab, followed from the systems it was seen on to the control and the business it touches.
+// A finding of the lab bank, followed from the systems it was seen on to the control and the business it touches.
 export default function FindingTrace() {
   const { t } = useTranslation()
   const [active, setActive] = useState(0)
   const tabs = useRef([])
   const items = t('trace.items', { returnObjects: true })
   const item = items[active]
+  const last = item.path.length - 1
 
   const onKeyDown = (e) => {
     const rtl = document.documentElement.dir === 'rtl'
@@ -21,12 +22,11 @@ export default function FindingTrace() {
   }
 
   return (
-    <div id="example" className="min-w-0">
-      <h2 className="text-base font-semibold text-white mb-4">{t('trace.title')}</h2>
-      <div role="tablist" aria-label={t('trace.tabsLabel')} onKeyDown={onKeyDown} className="grid sm:grid-cols-3 gap-px bg-white/15 rounded-t-xl overflow-hidden">
+    <div className="trace">
+      <div role="tablist" aria-label={t('trace.tabsLabel')} onKeyDown={onKeyDown}>
         {items.map((it, i) => (
           <button
-            key={it.id}
+            key={it.tab}
             ref={(el) => { tabs.current[i] = el }}
             type="button"
             role="tab"
@@ -35,56 +35,46 @@ export default function FindingTrace() {
             aria-controls="trace-panel"
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
-            className={`text-start text-sm font-semibold px-4 py-3 transition-colors focus-visible:-outline-offset-4 ${
-              i === active ? 'bg-white text-navy' : 'bg-navy-mid text-white/85 hover:text-white hover:bg-arc-blue/40'
-            }`}
           >
             {it.tab}
           </button>
         ))}
       </div>
 
-      <div role="tabpanel" id="trace-panel" aria-labelledby={`trace-tab-${active}`} className="bg-white text-navy rounded-b-xl p-5 sm:p-7">
-        <div className="flex items-center gap-3 text-sm">
-          <bdi dir="ltr" className="font-semibold tabular-nums">{item.id}</bdi>
-          <span className="rounded bg-alert text-white font-semibold px-2 py-0.5">{t('trace.critical')}</span>
-        </div>
-
-        <ol key={item.id} className="trace-path mt-5">
+      <div role="tabpanel" id="trace-panel" aria-labelledby={`trace-tab-${active}`} className="trace-body">
+        <div className="trace-path">
           {item.path.map((name, i) => {
-            const broken = i === item.broken
+            const broken = i === last ? 'is-broken' : undefined
             return (
               <Fragment key={name}>
                 {i > 0 && (
-                  <li className={`trace-link ${broken ? 'trace-link-broken' : ''}`} style={{ '--i': i }}>
-                    {broken && item.link && <span>{item.link}</span>}
-                  </li>
+                  <i className={broken}>
+                    {broken && item.link ? `${item.link} ` : ''}
+                    <span className="arrow" aria-hidden="true">→</span>
+                  </i>
                 )}
-                <li className={`trace-node ${broken ? 'trace-node-broken' : ''}`}>{name}</li>
+                <b className={broken}>{name}</b>
               </Fragment>
             )
           })}
-        </ol>
-
-        <p className="mt-6 leading-relaxed"><Tx>{item.what}</Tx></p>
-
-        <dl className="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-5 border-t border-navy/15 pt-5 text-[0.95rem]">
+        </div>
+        <p><Tx>{item.what}</Tx></p>
+        <dl>
           <div>
-            <dt className="text-sm text-slate-ink">{t('trace.clause')}</dt>
-            <dd className="mt-1 font-semibold"><bdi dir="ltr">{item.clause}</bdi></dd>
+            <dt>{t('trace.clause')}</dt>
+            <dd><b><bdi dir="ltr">{item.clause}</bdi></b></dd>
             <dd>{item.clauseName}</dd>
           </div>
           <div>
-            <dt className="text-sm text-slate-ink">{t('trace.business')}</dt>
-            {item.business.map((b) => <dd key={b} className="mt-1 leading-snug">{b}</dd>)}
+            <dt>{t('trace.business')}</dt>
+            <dd>{item.business}</dd>
           </div>
-          <div className="sm:col-span-2">
-            <dt className="text-sm text-slate-ink">{t('trace.fix')}</dt>
-            <dd className="mt-1 leading-relaxed"><Tx>{item.fix}</Tx></dd>
+          <div>
+            <dt>{t('trace.fix')}</dt>
+            <dd><Tx>{item.fix}</Tx></dd>
           </div>
         </dl>
       </div>
-      <p className="mt-4 text-sm text-white/70 leading-relaxed">{t('trace.source')}</p>
     </div>
   )
 }

@@ -1,38 +1,56 @@
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
+import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from '../config/contact'
 
 export default function Footer() {
   const { t, i18n } = useTranslation()
-  const lang = i18n.language || 'en'
-  const legalLinks = [
-    { label: t('footer.privacy'), to: `/${lang}/privacy-policy` },
-    { label: t('footer.terms'), to: `/${lang}/terms` },
-    { label: t('footer.dataRights'), to: `/${lang}/data-rights` },
+  const home = `/${i18n.language}`
+  const columns = [
+    [t('footer.platform'), [
+      [t('navbar.modules'), `${home}/modules`],
+      [t('navbar.compliance'), `${home}/compliance`],
+      [t('navbar.coverage'), `${home}/coverage`],
+    ]],
+    [t('footer.company'), [
+      [t('footer.home'), home],
+      [t('navbar.team'), `${home}#team`],
+      [t('navbar.registerInterest'), `${home}#contact`],
+    ]],
+  ]
+  const legal = [
+    [t('footer.privacy'), `${home}/privacy-policy`],
+    [t('footer.terms'), `${home}/terms`],
+    [t('footer.dataRights'), `${home}/data-rights`],
   ]
 
   return (
-    <footer className="bg-navy-dark text-white">
-      <div className="wrap py-10 text-sm text-white/75">
-        <div className="flex flex-wrap items-center justify-between gap-6">
-          <img
-            src={`${import.meta.env.BASE_URL}arcvara_compact_transparent_white.svg`}
-            alt="ArcVara"
-            width="133"
-            height="40"
-            className="h-10 w-auto"
-          />
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {legalLinks.map((l) => (
-              <li key={l.to}><Link to={l.to} className="hover:text-white hover:underline">{l.label}</Link></li>
-            ))}
-          </ul>
+    <footer className="footer">
+      <div className="wrap">
+        <div className="footer-columns">
+          <div>
+            <img src={`${import.meta.env.BASE_URL}arcvara_compact_transparent_white.svg`} alt="ArcVara" width="133" height="40" />
+            <p className="soft small">{t('footer.tagline')}</p>
+          </div>
+          {columns.map(([title, links]) => (
+            <div key={title}>
+              <h2>{title}</h2>
+              <ul>{links.map(([label, to]) => <li key={to}><Link to={to}>{label}</Link></li>)}</ul>
+            </div>
+          ))}
+          <div>
+            <h2>{t('footer.contact')}</h2>
+            <ul>
+              <li><a className="ltr-inline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+              <li><a className="ltr-inline" href={CONTACT_PHONE_HREF}>{CONTACT_PHONE_DISPLAY}</a></li>
+              <li>{t('footer.location')}</li>
+            </ul>
+          </div>
         </div>
-        <p className="mt-6">{t('footer.tagline')}</p>
-        <p className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
+        <div className="footer-line">
           <span>{t('footer.copyright', { year: new Date().getFullYear() })}</span>
-          <span>{t('footer.location')}</span>
+          {legal.map(([label, to]) => <Link key={to} to={to}>{label}</Link>)}
           <span>{t('footer.statusLine')}</span>
-        </p>
+        </div>
       </div>
     </footer>
   )
