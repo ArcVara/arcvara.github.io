@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineConfig } from 'vite'
@@ -7,6 +8,37 @@ import tailwindcss from '@tailwindcss/vite'
 const SITE = 'https://arcvara.github.io'
 const LANGS = ['en', 'ar']
 const PAGES = ['', 'privacy-policy', 'terms', 'data-rights']
+
+// The host sends no security headers of its own, so the policy is written into the page.
+// The one inline script of index.html is allowed by its hash.
+function contentSecurityPolicy() {
+  return {
+    name: 'content-security-policy',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(source) {
+        const html = source.replace(/\r\n/g, '\n')
+        const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+          .map(([, code]) => `'sha256-${createHash('sha256').update(code).digest('base64')}'`)
+        const policy = [
+          "default-src 'none'",
+          `script-src 'self' ${hashes.join(' ')}`,
+          "style-src 'self'",
+          "img-src 'self' data:",
+          "font-src 'self' data:",
+          "connect-src 'self'",
+          "base-uri 'none'",
+          "form-action 'none'",
+        ].join('; ')
+        return html.replace(
+          '<meta charset="UTF-8" />',
+          () => `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${policy}" />`,
+        )
+      },
+    },
+  }
+}
 
 // Writes a copy of index.html for every address, in its language, so that a shared link
 // is answered as a real page instead of going through 404.html. Also writes the sitemap and robots.txt.
@@ -49,5 +81,5 @@ function pagePerAddress() {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), pagePerAddress()],
+  plugins: [react(), tailwindcss(), contentSecurityPolicy(), pagePerAddress()],
 })
