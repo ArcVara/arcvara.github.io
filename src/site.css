@@ -97,7 +97,8 @@
   .hero-shot { margin-top: clamp(2.5rem, 5vw, 4.1rem); }
 
   .layers { width: 100%; height: auto; overflow: visible; }
-  .layers > g { cursor: pointer; }
+  .layers > g { cursor: pointer; outline: none; }
+  .layers > g:focus-visible .layer-top { stroke: #fff; stroke-opacity: 1; stroke-width: 3; }
   .layer-plate { transition: transform .4s; }
   .layer-top { stroke: #8FC7E3; stroke-opacity: .5; fill: #17466a; fill-opacity: .72; transition: fill .4s, fill-opacity .4s; }
   .layer-edge { fill: #0b2440; fill-opacity: .8; }

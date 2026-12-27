@@ -40,6 +40,7 @@ export default function Layers() {
               tabIndex={0}
               aria-pressed={i === at}
               className={[i === at && 'is-on', i < at && 'is-done', i === CRITICAL && 'is-critical'].filter(Boolean).join(' ')}
+              onMouseDown={(e) => e.preventDefault()}
               onClick={() => choose(i)}
               onKeyDown={(e) => {
                 if (e.key !== 'Enter' && e.key !== ' ') return
