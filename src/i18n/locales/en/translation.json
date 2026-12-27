@@ -691,35 +691,40 @@
   "team": {
     "title": "The team behind",
     "grad": "ArcVara",
-    "subtitle": "ArcVara is co-founded by an enterprise architect with over 10 years in GCC banking, logistics, and oil and gas, and a data scientist from the energy sector. Every module maps to work the founders have done inside regulated enterprises: hybrid estates, integration layers, cloud architecture and regulatory remediation.",
+    "subtitle": "The product needs architecture, integration, security, regulation and data in one place, and so does the team that builds it. These are the skills behind ArcVara, from work inside regulated enterprises.",
     "tagline": "A Saudi company, building for Saudi regulated enterprises first.",
-    "credentialsLabel": "Credentials and background",
     "expertise": [
       {
-        "area": "Enterprise architecture in banking",
-        "description": "Over 10 years in GCC banking, logistics, and oil and gas, including the solution and technical lead role on a Saudi bank's omnichannel banking programme and the design of governed API layers to ERPs, Saudi government APIs and core banking. TOGAF, PMP, Google Cloud and OCI certified."
+        "area": "Enterprise architecture and integration",
+        "description": "Mapping business capabilities to the systems, data and connections behind them. Governed API layers between core banking, ERPs and Saudi government APIs."
       },
       {
-        "area": "Artificial intelligence and data science",
-        "description": "Data science experience in the energy sector, with an MSc in Artificial Intelligence from KFUPM and a BSc in Software Engineering. Leads AI and data, including the planned AI layer."
+        "area": "Cloud security and compliance",
+        "description": "Hybrid and cloud architecture in regulated environments: segmentation, identity and access, web application firewalls, disaster recovery and in-Kingdom hosting. Closing findings raised in SAMA regulatory audits."
       },
       {
-        "area": "Cloud infrastructure and compliance",
-        "description": "Cloud and hybrid architecture in regulated environments, covering segmentation, IAM, WAF, disaster recovery and in-country hosting, and the remediation of findings under SAMA regulatory audit."
+        "area": "Data and artificial intelligence",
+        "description": "Data modelling, data science and machine learning. This is the work behind the single model ArcVara keeps of an estate, and behind the planned AI layer."
       }
     ],
-    "credentials": [
-      "TOGAF certified",
-      "PMP certified",
-      "Google Cloud certified",
-      "OCI certified",
-      "MSc High Performance and Cloud Computing, KFUPM",
-      "MSc Artificial Intelligence, KFUPM",
-      "BSc Software Engineering",
-      "Saudi banking",
-      "Logistics",
-      "Oil and gas",
-      "Energy sector data science"
+    "certificatesLabel": "Certificates",
+    "certificates": [
+      "TOGAF",
+      "PMP",
+      "Google Cloud",
+      "Oracle Cloud Infrastructure (OCI)"
+    ],
+    "skillsLabel": "Skills we build with",
+    "skills": [
+      "Enterprise and solution architecture",
+      "API design and integration",
+      "Core banking and ERP integration",
+      "Network segmentation",
+      "Identity and access management",
+      "Disaster recovery",
+      "SAMA audit remediation",
+      "Data science and AI",
+      "Programme delivery"
     ]
   },
   "contact": {
