@@ -1,11 +1,9 @@
 name: CI
 
-# Runs on every pull request and on every branch except the published ones.
+# Runs by hand only. The checks before a merge run on the team's own computer.
 # It never deploys: publishing is the separate "Deploy to GitHub Pages" workflow.
 on:
-  pull_request:
-  push:
-    branches-ignore: [main, gh-pages]
+  workflow_dispatch:
 
 permissions:
   contents: read
