@@ -243,7 +243,7 @@ export function Choices() {
   )
 }
 
-const TEAM_ICONS = ['building', 'bulb', 'cloud']
+const TEAM_ICONS = ['building', 'cloud', 'bulb']
 
 export function Team() {
   const { t } = useTranslation()
@@ -261,8 +261,10 @@ export function Team() {
             </div>
           ))}
         </div>
-        <h3 className="team-credentials">{t('team.credentialsLabel')}</h3>
-        <ul className="chips chips-round">{list('team.credentials').map((c) => <li key={c}>{c}</li>)}</ul>
+        <h3 className="team-credentials">{t('team.certificatesLabel')}</h3>
+        <ul className="chips chips-round">{list('team.certificates').map((c) => <li key={c}>{c}</li>)}</ul>
+        <h3 className="team-credentials">{t('team.skillsLabel')}</h3>
+        <ul className="chips chips-round">{list('team.skills').map((c) => <li key={c}>{c}</li>)}</ul>
         <p className="soft note">{t('team.tagline')}</p>
       </div>
     </section>
