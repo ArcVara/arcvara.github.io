@@ -1,8 +1,9 @@
 name: CI
 
-# Runs by hand only. The checks before a merge run on the team's own computer.
+# Runs on a pull request, because `main` accepts a merge only with this check, and by hand.
 # It never deploys: publishing is the separate "Deploy to GitHub Pages" workflow.
 on:
+  pull_request:
   workflow_dispatch:
 
 permissions:
