@@ -291,7 +291,7 @@
         {
           "name": "Identity",
           "count": "12 rules",
-          "text": "Privileged accounts without multi-factor authentication, standing access, access beyond least privilege, unused accounts, temporary access without approval, and applications with administrator rights."
+          "text": "Privileged accounts without multi-factor authentication, standing access, access beyond least privilege, temporary access without approval, accounts that can read everything, and applications with administrator rights."
         },
         {
           "name": "Lateral movement",
