@@ -547,7 +547,7 @@
             {
               "name": "Red Hat OpenShift",
               "detail": "Clusters are part of the model today, through the template or a CMDB export. Reading them automatically builds on the Kubernetes reader and is not yet tried on a full cluster",
-              "when": "later",
+              "when": "v1",
               "status": "planned"
             },
             {

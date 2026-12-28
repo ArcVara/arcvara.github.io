@@ -547,7 +547,7 @@
             {
               "name": "Red Hat OpenShift",
               "detail": "العناقيد جزء من النموذج اليوم عبر القالب أو تصدير CMDB. وقراءتها آلياً مبنية على قارئ Kubernetes ولم تُجرَّب بعد على عنقود كامل",
-              "when": "later",
+              "when": "v1",
               "status": "planned"
             },
             {
