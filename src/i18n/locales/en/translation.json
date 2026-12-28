@@ -210,8 +210,8 @@
       {
         "name": "Solution & Domain Architecture",
         "users": "Solution architects · Tech leads",
-        "text": "Architecture diagrams linked to the graph, from high-level and low-level designs to sequence, flow and deployment views, so a shape can point to a real system in the model.",
-        "detail": "Import from draw.io, Visio and Lucidchart is on the roadmap."
+        "text": "A high-level design drawn from the graph, layer by layer, so every shape is a real system in the model.",
+        "detail": "Low-level, sequence and deployment diagrams, and import from draw.io, Visio and Lucidchart, are on the roadmap."
       },
       {
         "name": "Infrastructure & Cloud",
@@ -222,44 +222,44 @@
       {
         "name": "Networking",
         "users": "Network engineers · Security teams",
-        "text": "Subnets, zones, routes and catalogued ports, with a zone policy that sets tiers, required controls and allowed ingress for each network zone.",
+        "text": "A network map with subnets, zones, routes and catalogued ports, and a zone policy that sets tiers, required controls and allowed ingress for each network zone.",
         "detail": "Firewall configuration files from Palo Alto and Fortinet are imported today. Imports are read-only, and ArcVara never changes a firewall rule."
       },
       {
         "name": "API & Integration",
         "users": "Developers · Integration architects",
-        "text": "An API workspace of saved call chains, collections and call-path hops between systems.",
-        "detail": "A saved flow can be run for real, end to end, against test systems. Live production tracing is planned."
+        "text": "An API workspace of saved requests and flows, where a step can use a value from the step before it.",
+        "detail": "A flow can be run for real against test systems, by hand or on a schedule. A run on a production system is off by default and needs the approval of a second person. Live production tracing is planned."
       },
       {
         "name": "Security & Compliance",
         "users": "CISO · Security · Compliance · Internal audit",
         "text": "Findings are mapped to controls, and each one links to the business capability it affects.",
-        "detail": "A control view, a finding workflow with an owner, a due date and an approval step, and an evidence pack per control and per framework, exported as PDF and CSV."
+        "detail": "A control view, a finding workflow with an owner, a due date and an approval step, and an evidence pack per control and per framework, exported as PDF and CSV, on request or on a schedule."
       },
       {
         "name": "IAM & PAM",
         "users": "Identity teams · Security · Compliance",
-        "text": "Privilege, MFA state, just-in-time access and last access, evaluated for identities in Active Directory and Azure Entra ID, in line with NCA ECC-2:2024 subdomain 2-2.",
-        "detail": "AD and Entra exports are imported today; Okta follows in V1. All of these are read-only."
+        "text": "One page per person with every account, right and path to a system, and checks of privilege, MFA, temporary access and unused accounts, as evidence toward NCA ECC-2:2024 subdomain 2-2.",
+        "detail": "Active Directory and Microsoft Entra ID exports are imported today; Okta follows in V1. All of these are read-only. ArcVara judges the risk of an access right and never grants or approves one."
       },
       {
         "name": "Data Governance",
         "users": "Data owners · Compliance · Security",
         "text": "A metadata-level view of data stores: where they sit, how they are encrypted at rest and in transit, and whether their residency is in-region, out-of-region or unverified.",
-        "detail": "ArcVara reads structure, never the data itself."
+        "detail": "ArcVara reads structure, never the data itself. The metadata of a store can be exported as CSV."
       }
     ],
     "capabilities": [
       {
         "name": "Executive Dashboard",
         "status": "today",
-        "text": "Role-based views across all eight modules."
+        "text": "One view of posture, trend and open findings across all eight modules."
       },
       {
         "name": "Notifications",
         "status": "today",
-        "text": "An alert feed for the whole platform."
+        "text": "An alert feed for the whole platform, with email alerts through the client's own mail server."
       },
       {
         "name": "AI Layer",
@@ -271,12 +271,12 @@
       "title": "Eight modules, six engines",
       "lead": "What each part of ArcVara does, who uses it and what works today. The screens of all eight modules run on a modelled bank and on our lab bank.",
       "enginesTitle": "The six analysis engines",
-      "enginesLead": "Five engines run 30 rules over the same model. The sixth looks at the health of the architecture itself.",
+      "enginesLead": "Five engines run 39 rules over the same model. The sixth looks at the health of the architecture itself.",
       "engines": [
         {
           "name": "Compliance",
-          "count": "9 rules",
-          "text": "Clear-text services, exposed administration ports, event logs, certificates, recovery copies and vendor records."
+          "count": "10 rules",
+          "text": "Clear-text services, exposed administration ports, event logs, certificates, recovery copies, vendor records and containers with full rights."
         },
         {
           "name": "Data governance",
@@ -285,13 +285,13 @@
         },
         {
           "name": "Segmentation",
-          "count": "5 rules",
-          "text": "Paths from the internet into card data, production mixed with test, and web systems without an application firewall."
+          "count": "6 rules",
+          "text": "Paths from the internet into card data, production mixed with test, web systems without an application firewall, and container workloads open to everything."
         },
         {
           "name": "Identity",
-          "count": "5 rules",
-          "text": "Privileged accounts without multi-factor authentication, standing access, and access beyond least privilege."
+          "count": "12 rules",
+          "text": "Privileged accounts without multi-factor authentication, standing access, access beyond least privilege, temporary access without approval, accounts that can read everything, and applications with administrator rights."
         },
         {
           "name": "Lateral movement",
@@ -311,7 +311,7 @@
   "compliance": {
     "title": "Mapped to the controls",
     "grad": "Saudi regulators ask about.",
-    "subtitle": "30 rules check the model against 22 controls in four frameworks today.",
+    "subtitle": "39 rules check the model against 22 controls in four frameworks today.",
     "more": "Control examples, manual against ArcVara",
     "today": [
       {
@@ -491,7 +491,7 @@
               "status": "today"
             },
             {
-              "name": "Azure Entra ID user and group exports",
+              "name": "Microsoft Entra ID user and group exports",
               "status": "today"
             },
             {
@@ -536,13 +536,18 @@
           "items": [
             {
               "name": "Read-only agent",
-              "detail": "Containers, PostgreSQL, Linux firewall rules, certificates and API descriptions",
+              "detail": "Containers, PostgreSQL, Linux firewall rules, privileged access (PAM), certificates and API descriptions",
               "status": "lab"
             },
             {
-              "name": "Red Hat OpenShift and Kubernetes",
-              "detail": "Clusters are part of the model today, through the template or a CMDB export. Reading them automatically is planned",
-              "when": "later",
+              "name": "Kubernetes",
+              "detail": "Workloads, services, network policies and rights, read by the agent",
+              "status": "lab"
+            },
+            {
+              "name": "Red Hat OpenShift",
+              "detail": "Clusters are part of the model today, through the template or a CMDB export. Reading them automatically builds on the Kubernetes reader and is not yet tried on a full cluster",
+              "when": "v1",
               "status": "planned"
             },
             {
@@ -610,7 +615,7 @@
         }
       ],
       "readOnlyTitle": "Read-only by design",
-      "readOnly": "ArcVara reads and reports. It never changes, configures, starts, stops or writes to the systems it reads. Imports read files that the customer exports and uploads. A real run of an API flow is limited to test systems. Where ArcVara suggests a fix, it is text for people to apply; ArcVara never runs a fix.",
+      "readOnly": "ArcVara reads and reports. It never changes, configures, starts, stops or writes to the systems it reads. Imports read files that the customer exports and uploads. A real run of an API flow goes to listed test systems; a run on a production system is off by default and needs the approval of a second person. Where ArcVara suggests a fix, it is text for people to apply; ArcVara never runs a fix.",
       "installTitle": "Installed in your environment",
       "install": "ArcVara is built to be installed on-premises, in the client's environment: the client's data centre, the client's own cloud tenancy in an in-Kingdom region, or a mix of both. It uses no provider-specific managed service. Architecture metadata stays within the client's boundary.",
       "laterTitle": "More sources after V1",
